@@ -3717,6 +3717,2150 @@
         }
       }
     </style>
+    <style id="phase24-refinement">
+      /* ============================================================
+         IRONTRACK — PHASE 24 REFINEMENT
+         Know what to beat next.
+
+         A pure presentation layer on top of Phase 23. It sharpens
+         hierarchy, repairs legacy screens that never received the
+         Phase 23 treatment, and hardens small-phone layout.
+         No app logic, storage key or data shape is touched here.
+         ============================================================ */
+
+      :root {
+        /* one spacing rhythm for every screen */
+        --gap-xs: 6px;
+        --gap-sm: 10px;
+        --gap-md: 14px;
+        --gap-lg: 20px;
+        --gap-xl: 30px;
+        --pad-screen: 18px;
+        --pad-card: 16px;
+        /* one radius scale */
+        --r-xl: 26px;
+        --r-lg: 22px;
+        --r-md: 17px;
+        --r-sm: 13px;
+        --r-xs: 10px;
+        /* surface ladder — brightness carries hierarchy */
+        --s-0: #05060a;
+        --s-1: #0b0e15;
+        --s-2: #10141d;
+        --s-3: #161b26;
+        --s-4: #1c2230;
+        --line: #1b2130;
+        --line2: #262d3d;
+        --line3: #333c51;
+        /* text ladder */
+        --t-1: #f4f6fb;
+        --t-2: #c4cbdb;
+        --t-3: #8a93a6;
+        --t-4: #616a7d;
+        /* how far content must stay clear of the floating nav */
+        --nav-clear: calc(94px + env(safe-area-inset-bottom));
+      }
+
+      /* ------------------------------------------------------------
+         1 · SHELL, SAFE AREAS AND THE FLOATING NAV
+         The tab bar is a floating pill. It must never sit on top of
+         content, and on Android gesture-nav phones it must ride above
+         the system inset rather than swallowing it as padding.
+         ------------------------------------------------------------ */
+      .app {
+        padding-bottom: var(--nav-clear);
+        overflow: visible;
+      }
+      .screen {
+        padding: 18px var(--pad-screen) 34px;
+      }
+      body.timer-on .app {
+        padding-bottom: calc(214px + env(safe-area-inset-bottom));
+      }
+      .tabbar {
+        bottom: max(10px, env(safe-area-inset-bottom));
+        height: auto;
+        min-height: 62px;
+        padding: 8px 6px;
+        width: min(calc(100% - 24px), 430px);
+        background: rgba(9, 12, 19, 0.82);
+        backdrop-filter: blur(26px) saturate(1.5);
+        -webkit-backdrop-filter: blur(26px) saturate(1.5);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 22px;
+        box-shadow:
+          0 12px 34px rgba(0, 0, 0, 0.55),
+          inset 0 1px rgba(255, 255, 255, 0.05);
+      }
+      .tab {
+        min-height: 46px;
+        gap: 5px;
+        padding: 0 2px;
+        font-size: 8.5px !important;
+        font-weight: 900;
+        letter-spacing: 0.6px;
+        color: var(--t-4);
+        transition:
+          color 0.18s ease,
+          transform 0.12s ease;
+      }
+      .tab .ico svg {
+        width: 21px;
+        height: 21px;
+        stroke-width: 1.85;
+        transition: stroke-width 0.18s ease;
+      }
+      .tab:active {
+        transform: scale(0.93);
+      }
+      .tab.active {
+        color: #a3b2ff;
+      }
+      /* the active tab is marked by an indicator bar as well as colour,
+         so state never depends on hue alone */
+      .tab.active:before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 3px;
+        border-radius: 0 0 99px 99px;
+        background: linear-gradient(90deg, #6d82ff, #9b6bff);
+        box-shadow: 0 2px 10px rgba(109, 130, 255, 0.6);
+      }
+      .toast {
+        bottom: calc(86px + env(safe-area-inset-bottom));
+        background: rgba(24, 30, 44, 0.96);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--line3);
+        color: #eef1f8;
+        padding: 12px 16px;
+        max-width: calc(100% - 40px);
+        text-align: center;
+        transition:
+          opacity 0.22s ease,
+          transform 0.22s cubic-bezier(0.22, 0.8, 0.3, 1);
+        transform: translateX(-50%) translateY(8px);
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+      .timerDock {
+        bottom: calc(84px + env(safe-area-inset-bottom));
+      }
+
+      /* ------------------------------------------------------------
+         2 · TYPE RAMP — four clearly separated levels
+         ------------------------------------------------------------ */
+      .title {
+        font-size: 32px;
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -1.25px;
+      }
+      .sub {
+        color: var(--t-3);
+        font-size: 13.5px;
+        line-height: 1.5;
+        margin-top: 6px;
+        max-width: 34ch;
+      }
+      /* section heads: a quiet uppercase rail, with the right-hand
+         label clearly subordinate rather than competing */
+      .sectionHead {
+        margin: var(--gap-xl) 2px var(--gap-sm);
+        align-items: center;
+        gap: 12px;
+      }
+      .sectionHead h2 {
+        font-size: 11.5px;
+        font-weight: 900;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+        color: var(--t-2);
+        white-space: nowrap;
+      }
+      .sectionHead .tiny,
+      .sectionHead span.tiny {
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 1.1px;
+        color: var(--t-4);
+        text-align: right;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      /* text buttons need a real tap target; the negative margin keeps
+         the section-head rail exactly as tall as it was */
+      .textBtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 0 0 10px;
+      }
+      .sectionHead .textBtn {
+        font-size: 11.5px;
+        font-weight: 900;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+        margin: -11px 0;
+      }
+      .kicker {
+        font-size: 9.5px;
+        letter-spacing: 1.7px;
+        color: var(--t-4);
+      }
+      .greeting {
+        font-size: 10px;
+        letter-spacing: 2.2px;
+        color: var(--t-4);
+      }
+      .meta,
+      .tiny {
+        font-size: 11.5px;
+        color: var(--t-3);
+        line-height: 1.45;
+      }
+      .exercise {
+        font-size: 15px;
+        font-weight: 850;
+        letter-spacing: -0.2px;
+      }
+      /* every number in the app shares one treatment */
+      .num,
+      .bigNum,
+      .miniStat b,
+      .statLine .v,
+      .live-stats b,
+      .h-vol b,
+      .h-date b,
+      .ring .ring-face b,
+      .trow-line b,
+      .ts-col b,
+      .set-line strong,
+      .inp,
+      .timerTime {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
+      }
+
+      /* ------------------------------------------------------------
+         3 · SURFACE SYSTEM
+         Primary / secondary / compact / list-row are visibly distinct
+         instead of every block being the same dark rectangle.
+         ------------------------------------------------------------ */
+      .card {
+        background: var(--s-1);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        padding: var(--pad-card);
+        margin-bottom: var(--gap-sm);
+      }
+      /* the earlier phases special-cased padding per screen; normalise */
+      #Home .card,
+      #Library .card,
+      #Profile .card {
+        padding: var(--pad-card);
+      }
+      #Profile .card {
+        margin-bottom: var(--gap-sm);
+      }
+      /* a raised card for the one thing that matters on a screen */
+      .card.feature,
+      .mission,
+      .ring-wrap,
+      .p-hero {
+        border-radius: var(--r-xl);
+        box-shadow:
+          0 18px 44px rgba(0, 0, 0, 0.42),
+          inset 0 1px rgba(255, 255, 255, 0.05);
+      }
+      /* a recessed card for supporting detail */
+      .card.quiet {
+        background: transparent;
+        border-color: var(--line);
+      }
+
+      /* ------------------------------------------------------------
+         4 · REPAIRS — text that used to collide
+         `.meta` is an inline span inside several row components, so it
+         ran straight into the heading beside it. These rows also had
+         no padding, no chevron styling and an undefined badge class.
+         ------------------------------------------------------------ */
+      .pro-lock .meta,
+      .profile-pro .meta,
+      .support-row .meta,
+      .feedback-card .meta,
+      .support-entry .meta,
+      .pro-feature .meta,
+      .pro-active .meta,
+      .row-item .meta {
+        display: block;
+        margin-top: 4px;
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: var(--t-3);
+        font-weight: 500;
+      }
+      .pro-lock strong,
+      .profile-pro strong,
+      .support-row strong,
+      .feedback-card strong,
+      .support-entry strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 850;
+        letter-spacing: -0.15px;
+        line-height: 1.3;
+      }
+      .support-row {
+        padding: 15px 0;
+        min-height: 0;
+        gap: 14px;
+        border-color: var(--line);
+      }
+      .support-row > span:first-child {
+        min-width: 0;
+      }
+      .support-row .arrow,
+      .support-entry .arrow,
+      .feedback-card .arrow,
+      .pro-lock .arrow,
+      .profile-pro .arrow {
+        flex: none;
+        margin-left: auto;
+        color: var(--t-4);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      /* `.badgeT` was referenced in the markup but never defined */
+      .badgeT {
+        flex: none;
+        align-self: center;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 1.1px;
+        color: var(--good);
+        background: var(--good-soft);
+        border: 1px solid rgba(47, 217, 142, 0.32);
+        white-space: nowrap;
+      }
+
+      /* ------------------------------------------------------------
+         5 · HOME — the command centre
+         ------------------------------------------------------------ */
+      .mission {
+        margin-top: 16px;
+        padding: 22px 20px;
+        border-radius: var(--r-xl);
+        border: 1px solid rgba(120, 140, 255, 0.24);
+        background:
+          radial-gradient(
+            circle at 96% -30%,
+            rgba(155, 107, 255, 0.3),
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 0% 120%,
+            rgba(109, 130, 255, 0.14),
+            transparent 50%
+          ),
+          linear-gradient(158deg, #151b2d 0%, #0c0f16 70%);
+      }
+      .mission h2 {
+        font-size: 26px;
+        line-height: 1.12;
+        letter-spacing: -0.9px;
+        margin-top: 7px;
+        max-width: 15ch;
+      }
+      .mission-meta {
+        margin-top: 15px;
+        gap: 7px;
+      }
+      .mission-name {
+        font-size: 10.5px;
+        letter-spacing: 1.5px;
+        padding: 6px 12px;
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      .start-btn {
+        margin-top: 18px;
+        padding: 16px 18px;
+        border-radius: var(--r-md);
+        gap: 12px;
+        box-shadow:
+          0 14px 32px rgba(109, 130, 255, 0.32),
+          inset 0 1px rgba(255, 255, 255, 0.22);
+      }
+      .start-btn strong {
+        font-size: 14.5px;
+        letter-spacing: 1.1px;
+      }
+      .start-btn small {
+        font-size: 11px;
+        opacity: 0.85;
+        margin-top: 3px;
+      }
+      .start-btn b {
+        font-size: 19px;
+        flex: none;
+        transition: transform 0.18s cubic-bezier(0.22, 0.8, 0.3, 1);
+      }
+      .start-btn:active b {
+        transform: translateX(4px);
+      }
+
+      /* today's target rows */
+      .trow {
+        gap: 12px;
+        padding: 14px 2px;
+      }
+      .trow:first-child {
+        padding-top: 2px;
+      }
+      .trow-name {
+        font-size: 14px;
+        font-weight: 850;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.25;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+      }
+      /* Previous → Target reads as one progression, with the target
+         carrying the visual weight */
+      .trow-line {
+        gap: 3px 6px;
+        margin-top: 6px;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        color: var(--t-4);
+        text-transform: uppercase;
+      }
+      .trow-line b {
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: -0.4px;
+        color: var(--t-2);
+        text-transform: none;
+      }
+      .trow-line b.tgt {
+        color: #fff;
+        font-size: 16px;
+      }
+      .trow-line .arrow {
+        color: var(--accent);
+        font-size: 13px;
+        opacity: 0.8;
+      }
+      .trow-note {
+        font-size: 10.5px;
+        color: var(--t-4);
+        margin-top: 5px;
+        line-height: 1.4;
+      }
+      .trow-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        font-size: 13px;
+      }
+      /* home target row: name + state on one line, then the same
+         Previous → Target block the workout screen uses */
+      .trow-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .trow-head .trow-name {
+        flex: 1;
+        min-width: 0;
+      }
+      .trow-head .state-chip {
+        flex: none;
+      }
+      .trow-prog {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        margin-top: 9px;
+      }
+      .tp-col {
+        min-width: 0;
+      }
+      .tp-col i {
+        display: block;
+        font-style: normal;
+        font-size: 8px;
+        font-weight: 900;
+        letter-spacing: 1.2px;
+        color: var(--t-4);
+      }
+      .tp-col b {
+        display: block;
+        margin-top: 4px;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: -0.4px;
+        color: var(--t-2);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .tp-target i {
+        color: #a3b2ff;
+      }
+      .tp-target b {
+        color: #fff;
+        font-size: 16.5px;
+      }
+      .tp-arrow {
+        flex: none;
+        padding-bottom: 3px;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 900;
+        opacity: 0.7;
+      }
+
+      /* week rhythm — completion is shown by a tick, not just colour */
+      .week-strip {
+        gap: 4px;
+        margin-top: 2px;
+      }
+      .wday span {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+      }
+      .wday i {
+        position: relative;
+        width: 28px;
+        height: 28px;
+        margin-top: 8px;
+        border: 1.5px solid var(--line2);
+        transition:
+          background 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .wday.on i:after {
+        content: "✓";
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 900;
+        color: #fff;
+      }
+      .wday.today i {
+        border-color: #56659a;
+        box-shadow: 0 0 0 3px rgba(109, 130, 255, 0.12);
+      }
+      .wday.today span {
+        color: #a3b2ff;
+      }
+      .rhythm-bar {
+        gap: 12px;
+        margin-top: 16px;
+        padding-top: 14px;
+      }
+      .rhythm-bar b {
+        display: block;
+        margin-top: 4px;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: -0.3px;
+        line-height: 1.25;
+      }
+      .rhythm-bar > span {
+        flex: none;
+      }
+
+      /* compact stat trio */
+      .miniStats {
+        gap: 8px;
+        margin-top: var(--gap-sm);
+      }
+      .miniStat {
+        background: var(--s-1);
+        border: 1px solid var(--line);
+        border-radius: var(--r-sm);
+        padding: 13px 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+      }
+      .miniStat b {
+        font-size: 22px;
+        letter-spacing: -0.8px;
+        line-height: 1;
+      }
+      .miniStat span {
+        font-size: 8.5px;
+        letter-spacing: 0.7px;
+        line-height: 1.35;
+        margin-top: 7px;
+        min-height: 2.7em;
+        color: var(--t-4);
+      }
+
+      /* horizontal scrollers get an edge fade only while they overflow */
+      .templates,
+      .picker-chips {
+        scroll-snap-type: x proximity;
+      }
+      .templates > *,
+      .picker-chips > * {
+        scroll-snap-align: start;
+      }
+      .h-scroll.is-scrollable {
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          #000 0,
+          #000 calc(100% - 34px),
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          90deg,
+          #000 0,
+          #000 calc(100% - 34px),
+          transparent 100%
+        );
+      }
+      .h-scroll.is-scrollable.at-end {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .template {
+        flex: 0 0 132px;
+        border-radius: var(--r-md);
+        background: var(--s-1);
+        padding: 14px 13px;
+      }
+      .template .emoji {
+        font-size: 16px;
+        opacity: 0.95;
+      }
+      .template b {
+        margin-top: 12px;
+        font-size: 13px;
+        font-weight: 850;
+      }
+      .template small {
+        font-size: 10.5px;
+        color: var(--t-4);
+        margin-top: 3px;
+      }
+
+      /* ------------------------------------------------------------
+         6 · WORKOUT — built for logging while tired
+         ------------------------------------------------------------ */
+      .workout-name {
+        font-size: 26px;
+        letter-spacing: -0.9px;
+        padding: 2px 0 4px;
+        border-bottom: 1px dashed transparent;
+        transition: border-color 0.18s ease;
+      }
+      .workout-name:focus {
+        border-bottom-color: var(--accent);
+      }
+      .live-bar {
+        margin-top: 14px;
+        padding: 13px 15px;
+        border-radius: var(--r-md);
+        background: var(--s-1);
+      }
+      .live-stats {
+        gap: 18px;
+      }
+      .live-stats b {
+        font-size: 17px;
+        letter-spacing: -0.4px;
+      }
+      .live-stats span {
+        font-size: 8px;
+        color: var(--t-4);
+      }
+
+      .ex-card {
+        padding: 15px 15px 12px;
+        margin-bottom: var(--gap-md);
+        border-radius: var(--r-lg);
+        background: var(--s-1);
+        border: 1px solid var(--line);
+      }
+      .ex-head {
+        gap: 11px;
+        align-items: flex-start;
+      }
+      .ex-idx {
+        width: 25px;
+        height: 25px;
+        margin-top: 2px;
+        border-radius: 8px;
+        font-size: 10.5px;
+        background: var(--s-3);
+        color: var(--t-3);
+      }
+      .ex-name {
+        font-size: 16px;
+        letter-spacing: -0.35px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.22;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+      }
+      /* the metadata line wraps cleanly instead of breaking mid-value */
+      .ex-sub {
+        font-size: 10.5px;
+        line-height: 1.5;
+        color: var(--t-4);
+        margin-top: 4px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      /* remove stays reachable but stops shouting on every card */
+      .ex-head .icon-btn.danger {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: transparent;
+        border-color: transparent;
+        color: var(--t-4);
+        font-size: 14px;
+        transition:
+          color 0.15s ease,
+          background 0.15s ease;
+      }
+      .ex-head .icon-btn.danger:active {
+        color: var(--danger);
+        background: rgba(255, 100, 120, 0.12);
+      }
+
+      .target-strip {
+        margin-top: 13px;
+        padding: 13px;
+        border-radius: var(--r-md);
+        gap: 11px;
+      }
+      .ts-label {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+        color: var(--t-4);
+      }
+      .ts-col b {
+        margin-top: 5px;
+        font-size: 16px;
+        color: var(--t-2);
+      }
+      .ts-target b {
+        font-size: 19px;
+        letter-spacing: -0.5px;
+      }
+      .ts-target .ts-label {
+        color: #a3b2ff;
+      }
+      .ts-arrow {
+        font-size: 14px;
+        opacity: 0.6;
+      }
+      .ts-delta {
+        font-size: 9px;
+        letter-spacing: 0.6px;
+        color: var(--t-4);
+        margin-top: 6px;
+      }
+      .target-strip.is-cleared .ts-delta {
+        color: var(--good);
+      }
+      .target-strip.is-close .ts-delta {
+        color: var(--gold);
+      }
+
+      .why {
+        padding: 12px 2px 4px;
+        font-size: 11px;
+        color: var(--t-4);
+        min-height: 38px;
+      }
+      .why-panel {
+        margin-top: 6px;
+        padding: 14px;
+        border-radius: var(--r-md);
+        background: var(--s-0);
+        border-color: var(--line);
+      }
+      .why-panel p {
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--t-2);
+      }
+      .mem-grid {
+        gap: 8px;
+        margin-top: 13px;
+      }
+      .mem-item {
+        background: var(--s-2);
+        border-color: var(--line);
+        border-radius: var(--r-sm);
+        padding: 10px;
+      }
+      .mem-item span {
+        font-size: 8px;
+        letter-spacing: 1px;
+        color: var(--t-4);
+      }
+      .mem-row {
+        margin-top: 8px;
+        gap: 6px;
+      }
+      /* stepper controls are a real tap target */
+      .mem-row button {
+        width: 34px;
+        height: 34px;
+        border-radius: var(--r-xs);
+        background: var(--s-3);
+        border-color: var(--line2);
+        color: var(--t-2);
+        font-size: 15px;
+        transition:
+          transform 0.1s ease,
+          background 0.15s ease;
+      }
+      .mem-row button:active {
+        transform: scale(0.9);
+        background: var(--s-4);
+      }
+      .mem-row b {
+        font-size: 13.5px;
+        font-weight: 900;
+      }
+
+      .labels {
+        margin: 16px 0 8px;
+        font-size: 8px;
+        letter-spacing: 1.2px;
+        color: var(--t-4);
+      }
+      .setrow {
+        margin-bottom: 5px;
+      }
+      .setnum {
+        height: 50px;
+        border-radius: var(--r-sm);
+        font-size: 13px;
+        font-weight: 900;
+        background: var(--s-0);
+      }
+      .inp {
+        height: 50px;
+        min-height: 50px;
+        border-radius: var(--r-sm);
+        background: var(--s-0);
+        border-color: var(--line2);
+        font-size: 17px;
+        font-weight: 800;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      .inp::placeholder {
+        color: #3d4657;
+        font-weight: 700;
+      }
+      .doneSet {
+        height: 50px;
+        border-radius: var(--r-sm);
+        background: var(--s-0);
+      }
+      .doneSet:active {
+        transform: scale(0.92);
+      }
+      .setrow.done .inp {
+        border-color: rgba(47, 217, 142, 0.22);
+        color: #d6f5e6;
+      }
+      /* the previous-set line stays readable but clearly secondary */
+      .setAssist {
+        margin: 1px 0 11px 42px;
+        gap: 10px;
+      }
+      .setAssist .prev {
+        font-size: 10.5px;
+        color: var(--t-4);
+        line-height: 1.4;
+        min-width: 0;
+      }
+      .setAssist .prev b {
+        color: var(--t-3);
+        font-weight: 800;
+      }
+      .setAssist button {
+        flex: none;
+        min-height: 32px;
+        padding: 0 8px;
+        margin-right: -8px;
+        border-radius: 8px;
+        font-size: 10px;
+        letter-spacing: 0.5px;
+        color: var(--t-4);
+        transition: color 0.15s ease;
+      }
+      .setAssist button:active {
+        color: var(--danger);
+      }
+
+      /* add-set is an assistive action, not a primary one */
+      .ex-card .btn.ghost {
+        min-height: 42px;
+        margin-top: 2px;
+        border-radius: var(--r-sm);
+        background: var(--s-2);
+        border: 1px solid var(--line2);
+        color: var(--t-2);
+        font-size: 12.5px;
+        letter-spacing: 0.3px;
+      }
+      .note {
+        margin-top: 10px;
+        padding: 11px 12px;
+        border-radius: var(--r-sm);
+        background: var(--s-0);
+        border-color: var(--line);
+        font-size: 12px;
+      }
+      .note::placeholder {
+        color: var(--t-4);
+      }
+      .ex-foot {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+      }
+      .swap {
+        min-height: 36px;
+        padding: 0 4px;
+        font-size: 11px;
+        color: var(--t-3);
+        transition: color 0.15s ease;
+      }
+      .swap:active {
+        color: #a3b2ff;
+      }
+      /* separate the two bottom actions so "finish" is never a mis-tap */
+      #Workout .addExercise {
+        min-height: 50px;
+        margin-top: 4px;
+        border-radius: var(--r-md);
+        border-color: var(--line3);
+        font-size: 13px;
+      }
+      #Workout .btn.primary {
+        margin-top: 22px;
+      }
+
+      /* ------------------------------------------------------------
+         7 · REST TIMER
+         ------------------------------------------------------------ */
+      .timerDock {
+        border-radius: var(--r-lg);
+        border-color: rgba(120, 140, 255, 0.28);
+        background: rgba(17, 22, 35, 0.94);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        min-width: 172px;
+        padding: 13px 14px;
+      }
+      .timerTime {
+        font-size: 27px;
+        letter-spacing: -0.5px;
+      }
+      .timerLabel {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+        color: #a3b2ff;
+        max-width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .timerBtns {
+        gap: 5px;
+        margin-top: 10px;
+      }
+      .timerBtns button {
+        min-height: 34px;
+        border-radius: var(--r-xs);
+        background: var(--s-3);
+        border-color: var(--line2);
+        font-size: 10px;
+      }
+      .timerBtns button:active {
+        background: var(--s-4);
+      }
+
+      /* ------------------------------------------------------------
+         8 · PROGRESS — the showcase screen
+         ------------------------------------------------------------ */
+      .ring-wrap {
+        gap: 20px;
+        padding: 22px 20px;
+        border-radius: var(--r-xl);
+        border-color: rgba(120, 140, 255, 0.22);
+        background:
+          radial-gradient(
+            circle at 92% -30%,
+            rgba(155, 107, 255, 0.24),
+            transparent 58%
+          ),
+          linear-gradient(158deg, #141a2c 0%, #0b0e15 70%);
+      }
+      .ring .ring-face b {
+        font-size: 34px;
+        letter-spacing: -1.6px;
+      }
+      .ring .ring-face span {
+        font-size: 7.5px;
+        letter-spacing: 1.6px;
+        color: var(--t-4);
+      }
+      .ring-info {
+        min-width: 0;
+      }
+      .ring-info .rank {
+        font-size: 24px;
+        letter-spacing: -0.8px;
+        line-height: 1.1;
+        margin-top: 5px;
+      }
+      .ring-info .xp {
+        font-size: 12px;
+        color: var(--t-3);
+        margin-top: 7px;
+      }
+      .ring-info .togo {
+        font-size: 10.5px;
+        font-weight: 900;
+        letter-spacing: 0.3px;
+        color: #a3b2ff;
+        margin-top: 9px;
+      }
+
+      /* charts: a real baseline, quiet gridlines, readable values */
+      .chart {
+        position: relative;
+        box-sizing: content-box;
+        height: 128px;
+        gap: 8px;
+        margin-top: 18px;
+        /* headroom for the value labels that sit above each bar */
+        padding-top: 20px;
+        align-items: flex-end;
+        justify-content: center;
+        border-bottom: 1px solid var(--line2);
+        /* four quiet reference lines, drawn only across the plot area */
+        background-image: repeating-linear-gradient(
+          to top,
+          transparent 0,
+          transparent calc(25% - 1px),
+          rgba(255, 255, 255, 0.05) calc(25% - 1px),
+          rgba(255, 255, 255, 0.05) 25%
+        );
+        background-origin: content-box;
+        background-clip: content-box;
+      }
+      .chart .bar {
+        max-width: 44px;
+        min-width: 14px;
+        border-radius: 7px 7px 0 0;
+        background: linear-gradient(180deg, #8494ff 0%, #5566e0 100%);
+        box-shadow: inset 0 1px rgba(255, 255, 255, 0.22);
+      }
+      .chart .bar.best {
+        background: linear-gradient(180deg, #b58bff 0%, #7c53e6 100%);
+      }
+      /* value label sits above each bar, added after render */
+      .chart .bar .bar-val {
+        position: absolute;
+        left: 50%;
+        bottom: 100%;
+        transform: translateX(-50%);
+        margin-bottom: 6px;
+        font-size: 9.5px;
+        font-weight: 900;
+        color: var(--t-3);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .chart .bar.best .bar-val {
+        color: #c8a2ff;
+      }
+      .chart-x {
+        gap: 8px;
+        margin-top: 9px;
+        justify-content: center;
+      }
+      .chart-x span {
+        max-width: 44px;
+        min-width: 14px;
+        font-size: 8.5px;
+        color: var(--t-4);
+      }
+      .trend-line {
+        gap: 8px;
+        margin-top: 12px;
+        font-size: 13px;
+        font-weight: 850;
+        flex-wrap: wrap;
+      }
+      .trend-line .tiny {
+        font-size: 11px;
+        color: var(--t-4);
+      }
+      .picker-chips {
+        gap: 7px;
+        padding: 2px 0 6px;
+      }
+      .chip {
+        min-height: 38px;
+        padding: 0 14px;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 850;
+        background: var(--s-2);
+        border-color: var(--line2);
+        color: var(--t-3);
+        transition:
+          background 0.15s ease,
+          color 0.15s ease,
+          transform 0.1s ease;
+      }
+      .chip:active {
+        transform: scale(0.96);
+      }
+      .chip.on {
+        background: var(--accent-soft);
+        border-color: rgba(109, 130, 255, 0.45);
+        color: #bcc7ff;
+      }
+      .statLine {
+        padding: 14px 0;
+        gap: 14px;
+        border-color: var(--line);
+      }
+      .statLine > div:first-child {
+        min-width: 0;
+      }
+      .statLine .l {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: -0.1px;
+      }
+      .statLine .s {
+        font-size: 11px;
+        color: var(--t-4);
+        margin-top: 4px;
+        line-height: 1.4;
+      }
+      .statLine .v {
+        flex: none;
+        font-size: 16px;
+        letter-spacing: -0.3px;
+      }
+      .bigNum {
+        font-size: 40px;
+        letter-spacing: -2px;
+      }
+      .bigNum small {
+        font-size: 11.5px;
+        letter-spacing: 1.2px;
+        color: var(--t-4);
+      }
+      .milestone-grid {
+        gap: 8px;
+      }
+      .milestone {
+        border-radius: var(--r-md);
+        background: var(--s-1);
+        border-color: var(--line);
+        padding: 14px;
+      }
+      .milestone.locked {
+        opacity: 1;
+        background: transparent;
+        border-style: dashed;
+        border-color: var(--line2);
+      }
+      .milestone.locked .milestone-icon,
+      .milestone.locked strong,
+      .milestone.locked small {
+        color: var(--t-4);
+      }
+      .milestone.locked .milestone-icon {
+        opacity: 0.7;
+      }
+      .milestone-icon {
+        font-size: 17px;
+        line-height: 1;
+      }
+      .milestone strong {
+        font-size: 12.5px;
+        font-weight: 850;
+        margin-top: 10px;
+      }
+      .milestone small {
+        font-size: 10.5px;
+        color: var(--t-4);
+        margin-top: 4px;
+      }
+
+      /* ------------------------------------------------------------
+         9 · HISTORY
+         ------------------------------------------------------------ */
+      .h-item {
+        gap: 13px;
+        padding: 14px 15px;
+        margin-bottom: 8px;
+        border-radius: var(--r-md);
+        background: var(--s-1);
+        align-items: center;
+      }
+      .h-item:active {
+        transform: scale(0.985);
+        border-color: var(--line3);
+      }
+      .h-date {
+        width: 42px;
+        padding-right: 12px;
+      }
+      .h-date b {
+        font-size: 20px;
+        letter-spacing: -0.8px;
+      }
+      .h-date span {
+        font-size: 8.5px;
+        letter-spacing: 1px;
+        color: var(--t-4);
+      }
+      .h-body strong {
+        font-size: 14.5px;
+        letter-spacing: -0.25px;
+      }
+      .h-body .meta {
+        font-size: 11px;
+        color: var(--t-4);
+        margin-top: 4px;
+      }
+      .h-tags {
+        gap: 5px;
+        margin-top: 8px;
+      }
+      .h-vol b {
+        font-size: 15px;
+        letter-spacing: -0.4px;
+      }
+      .h-vol span {
+        font-size: 8px;
+        color: var(--t-4);
+      }
+      .set-line {
+        padding: 12px 0;
+        gap: 12px;
+      }
+      .set-line .n {
+        font-size: 9.5px;
+        letter-spacing: 1.1px;
+        color: var(--t-4);
+      }
+      .set-line strong {
+        font-size: 14px;
+        font-weight: 850;
+      }
+      .set-line .vol {
+        font-size: 11px;
+        color: var(--t-4);
+        flex: none;
+      }
+
+      /* ------------------------------------------------------------
+         10 · PROFILE — a native settings feel
+         ------------------------------------------------------------ */
+      .p-hero {
+        padding: 18px;
+        border-radius: var(--r-xl);
+        border-color: rgba(120, 140, 255, 0.2);
+        background: linear-gradient(158deg, #151b2d, #0b0e15);
+      }
+      .rows {
+        border-radius: var(--r-md);
+        background: var(--s-1);
+        border-color: var(--line);
+      }
+      .row-item {
+        padding: 14px 15px;
+        min-height: 60px;
+        font-size: 13.5px;
+        font-weight: 800;
+        gap: 13px;
+        transition: background 0.14s ease;
+      }
+      .row-item:active {
+        background: var(--s-2);
+      }
+      .row-item .ri-ico {
+        width: 32px;
+        height: 32px;
+        border-radius: var(--r-xs);
+        background: var(--s-3);
+        border-color: var(--line2);
+        color: #a3b2ff;
+        font-size: 13px;
+      }
+      .row-item .ri-main small {
+        font-size: 11px;
+        color: var(--t-4);
+        margin-top: 3px;
+        line-height: 1.4;
+      }
+      .row-item .ri-val {
+        flex: none;
+        font-size: 11.5px;
+        letter-spacing: 0.4px;
+        color: var(--t-4);
+      }
+      .seg {
+        gap: 7px;
+      }
+      .seg button {
+        min-height: 50px;
+        border-radius: var(--r-sm);
+        background: var(--s-1);
+        border-color: var(--line2);
+        color: var(--t-3);
+        font-size: 11.5px;
+        font-weight: 850;
+        line-height: 1.3;
+        padding: 10px 6px;
+        transition:
+          background 0.15s ease,
+          color 0.15s ease,
+          transform 0.1s ease;
+      }
+      .seg button:active {
+        transform: scale(0.97);
+      }
+      .seg button.on {
+        background: var(--accent-soft);
+        border-color: rgba(109, 130, 255, 0.45);
+        color: #bcc7ff;
+      }
+
+      /* ------------------------------------------------------------
+         11 · EXERCISE LIBRARY & PICKER — scannable rows, not big cards
+         ------------------------------------------------------------ */
+      .lib-list {
+        border: 1px solid var(--line);
+        border-radius: var(--r-md);
+        background: var(--s-1);
+        overflow: hidden;
+      }
+      .lib-group {
+        display: block;
+        padding: 11px 15px 9px;
+        background: var(--s-2);
+        border-bottom: 1px solid var(--line);
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--t-4);
+      }
+      .lib-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 62px;
+        padding: 12px 14px;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--t-1);
+        transition: background 0.14s ease;
+      }
+      .lib-row:last-child {
+        border-bottom: 0;
+      }
+      .lib-row:active {
+        background: var(--s-2);
+      }
+      .lib-main {
+        flex: 1;
+        min-width: 0;
+      }
+      .lib-name {
+        display: block;
+        font-size: 14px;
+        font-weight: 850;
+        letter-spacing: -0.2px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      .lib-tags {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 6px;
+        margin-top: 6px;
+      }
+      .lib-tags i {
+        font-style: normal;
+        font-size: 9.5px;
+        font-weight: 900;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--t-4);
+        background: var(--s-3);
+        border: 1px solid var(--line2);
+        border-radius: 6px;
+        padding: 3px 6px;
+        white-space: nowrap;
+      }
+      .lib-tags i.tgt {
+        color: #a3b2ff;
+        background: var(--accent-soft);
+        border-color: rgba(109, 130, 255, 0.28);
+        text-transform: none;
+        letter-spacing: 0.2px;
+      }
+      .lib-add {
+        flex: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 17px;
+        font-weight: 900;
+        color: #a3b2ff;
+        background: var(--accent-soft);
+        border: 1px solid rgba(109, 130, 255, 0.28);
+      }
+      .lib-row:active .lib-add {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      #Library .search {
+        margin: 16px 0 0;
+      }
+
+      /* bottom sheet */
+      .sheet {
+        background: #0a0d14;
+        border-color: var(--line2);
+        border-radius: var(--r-xl) var(--r-xl) 0 0;
+        padding: 10px 16px calc(22px + env(safe-area-inset-bottom));
+        animation: sheetIn 0.28s cubic-bezier(0.22, 0.8, 0.3, 1);
+      }
+      @keyframes sheetIn {
+        from {
+          transform: translateY(28px);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      .sheet-grab {
+        width: 38px;
+        height: 4px;
+        border-radius: 99px;
+        background: var(--line3);
+        margin: 0 auto 14px;
+      }
+      .sheetHead h2 {
+        font-size: 19px;
+        font-weight: 900;
+        letter-spacing: -0.5px;
+        margin-top: 4px;
+      }
+      .close {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: var(--s-3);
+        border: 1px solid var(--line2);
+        color: var(--t-2);
+        font-size: 14px;
+        font-weight: 900;
+      }
+      .close:active {
+        background: var(--s-4);
+      }
+      .search {
+        min-height: 50px;
+        padding: 13px 15px;
+        border-radius: var(--r-sm);
+        background: var(--s-0);
+        border-color: var(--line2);
+        font-size: 15px;
+      }
+      .search::placeholder {
+        color: var(--t-4);
+      }
+      .search:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(109, 130, 255, 0.12);
+      }
+      .pick-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 60px;
+        padding: 11px 2px;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--t-1);
+      }
+      .pick-row:last-child {
+        border-bottom: 0;
+      }
+      .pick-row:active {
+        background: var(--s-2);
+      }
+
+      /* ------------------------------------------------------------
+         12 · PRO — brought in line with the rest of the app
+         ------------------------------------------------------------ */
+      .pro-shell,
+      .support-hero {
+        margin-top: 14px;
+        padding: 24px 20px;
+        border-radius: var(--r-xl);
+        border: 1px solid rgba(120, 140, 255, 0.22);
+        background:
+          radial-gradient(
+            circle at 50% -20%,
+            rgba(155, 107, 255, 0.22),
+            transparent 60%
+          ),
+          linear-gradient(158deg, #141a2c, #0b0e15);
+      }
+      .pro-crown,
+      .support-hero .support-q {
+        width: 58px;
+        height: 58px;
+        border-radius: 19px;
+        margin: 0 auto 16px;
+        background: linear-gradient(145deg, #6d82ff, #9b6bff);
+        font-size: 12px;
+        letter-spacing: 1.4px;
+        box-shadow: 0 12px 30px rgba(109, 130, 255, 0.32);
+      }
+      .support-hero .support-q {
+        font-size: 24px;
+        letter-spacing: 0;
+      }
+      .pro-shell h1,
+      .support-hero h1 {
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1.16;
+        letter-spacing: -0.9px;
+        margin-top: 9px;
+      }
+      .pro-shell p,
+      .support-hero p {
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--t-3);
+        margin-top: 11px;
+      }
+      .pro-features {
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .pro-feature {
+        gap: 13px;
+        padding: 14px;
+        border-radius: var(--r-md);
+        background: var(--s-1);
+        border-color: var(--line);
+      }
+      .pro-feature i {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: var(--accent-soft);
+        border: 1px solid rgba(109, 130, 255, 0.26);
+        color: #a3b2ff;
+        font-size: 16px;
+      }
+      .pro-feature > div {
+        min-width: 0;
+      }
+      .pro-feature .exercise {
+        font-size: 14px;
+        font-weight: 850;
+        line-height: 1.3;
+      }
+      .pro-feature .meta {
+        margin-top: 4px;
+      }
+      .plans {
+        gap: 9px;
+        margin-top: 16px;
+      }
+      /* the plan card lays out top-to-bottom so nothing clips */
+      .plan {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 0;
+        padding: 14px;
+        border-radius: var(--r-md);
+        background: var(--s-1);
+        border-color: var(--line2);
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease,
+          transform 0.1s ease;
+      }
+      .plan:active {
+        transform: scale(0.98);
+      }
+      .plan.active {
+        border-color: rgba(120, 140, 255, 0.55);
+        background: linear-gradient(158deg, #171e33, #0e121b);
+      }
+      .plan-badge {
+        align-self: flex-start;
+        margin: 0 0 12px;
+        padding: 4px 8px;
+        font-size: 8px;
+        letter-spacing: 0.8px;
+        color: #0a0f1c;
+        background: linear-gradient(100deg, #8fa0ff, #b18cff);
+      }
+      /* keep both cards the same height when only one has a badge */
+      #planMonthly:before {
+        content: "";
+        display: block;
+        height: 33px;
+      }
+      .plan strong {
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        color: var(--t-3);
+      }
+      .plan .price {
+        font-size: 23px;
+        font-weight: 900;
+        letter-spacing: -1px;
+        margin-top: 6px;
+        color: var(--t-1);
+        font-variant-numeric: tabular-nums;
+      }
+      .plan small {
+        display: block;
+        margin-top: 4px;
+        font-size: 10.5px;
+        color: var(--t-4);
+      }
+      .pro-cta {
+        margin-top: 14px;
+        background: linear-gradient(105deg, #6d82ff, #9b6bff);
+        box-shadow: 0 12px 30px rgba(109, 130, 255, 0.26);
+        min-height: 56px;
+      }
+      .pro-cta small {
+        font-size: 11px;
+        font-weight: 700;
+        opacity: 0.85;
+      }
+      .pro-active {
+        margin-top: 14px;
+        border-radius: var(--r-lg);
+        border-color: rgba(47, 217, 142, 0.3);
+        background: var(--good-soft);
+        padding: 20px;
+      }
+      .pro-active .check {
+        font-size: 26px;
+        color: var(--good);
+      }
+      .pro-active .exercise {
+        margin-top: 6px;
+      }
+      .pro-active .meta {
+        margin: 6px auto 0;
+        max-width: 30ch;
+      }
+      .pro-active .btn.outline {
+        margin-top: 14px;
+      }
+      .pro-legal {
+        font-size: 10.5px;
+        line-height: 1.6;
+        color: var(--t-4);
+        margin: 16px 8px 0;
+      }
+      .pro-lock,
+      .profile-pro {
+        gap: 13px;
+        padding: 15px;
+        border-radius: var(--r-md);
+        background: var(--s-1);
+        border-color: var(--line2);
+        transition: background 0.14s ease;
+      }
+      .pro-lock:active,
+      .profile-pro:active {
+        background: var(--s-2);
+      }
+      .pro-lock > span:nth-child(2),
+      .profile-pro > span:nth-child(2) {
+        min-width: 0;
+      }
+      .pro-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        font-size: 9px;
+        letter-spacing: 0.8px;
+        background: linear-gradient(145deg, #6d82ff, #9b6bff);
+      }
+
+      /* ------------------------------------------------------------
+         13 · SUPPORT, PRIVACY & TERMS
+         ------------------------------------------------------------ */
+      .back {
+        min-height: 40px;
+        padding: 0 0 10px;
+        font-size: 12.5px;
+        font-weight: 850;
+        color: #a3b2ff;
+      }
+      .support-entry,
+      .feedback-card {
+        gap: 13px;
+        padding: 15px;
+        border-radius: var(--r-md);
+        background: var(--s-1);
+        border-color: var(--line2);
+        transition: background 0.14s ease;
+      }
+      .feedback-card:active,
+      .support-entry:active {
+        background: var(--s-2);
+      }
+      .feedback-card > span:nth-child(2),
+      .support-entry > span:nth-child(2) {
+        min-width: 0;
+      }
+      .support-q,
+      .feedback-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        font-size: 17px;
+        background: var(--s-3);
+        color: #a3b2ff;
+      }
+      .feedback-icon {
+        background: linear-gradient(145deg, #6d82ff, #9b6bff);
+        color: #fff;
+      }
+      .legal-note {
+        margin-top: 16px;
+        border-radius: var(--r-sm);
+        border-color: rgba(255, 181, 71, 0.26);
+        background: var(--gold-soft);
+        color: #e3c489;
+        padding: 13px 14px;
+        font-size: 10.5px;
+        line-height: 1.6;
+      }
+      .legal-section {
+        margin-top: 10px;
+        border-radius: var(--r-md);
+        border-color: var(--line);
+        background: var(--s-1);
+        padding: 16px;
+      }
+      .legal-section h2 {
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: -0.2px;
+      }
+      .legal-section p {
+        font-size: 12.5px;
+        line-height: 1.65;
+        color: var(--t-3);
+        margin-top: 8px;
+      }
+      .version-card {
+        margin-top: 12px;
+        border-radius: var(--r-md);
+        border-color: var(--line);
+        background: var(--s-1);
+        padding: 16px;
+      }
+      .version-card strong {
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: -0.4px;
+        margin-top: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      .version-card .meta {
+        margin-top: 6px;
+        font-size: 11px;
+        color: var(--t-4);
+      }
+
+      /* ------------------------------------------------------------
+         14 · EMPTY STATES — always intentional, never a bare string
+         ------------------------------------------------------------ */
+      .empty-state {
+        padding: 32px 22px;
+        border-radius: var(--r-xl);
+        border: 1px dashed var(--line3);
+        background: var(--s-1);
+      }
+      .empty-state .es-ico {
+        width: 50px;
+        height: 50px;
+        border-radius: 16px;
+        margin-bottom: 15px;
+        font-size: 21px;
+      }
+      .empty-state strong {
+        font-size: 15.5px;
+        letter-spacing: -0.25px;
+      }
+      .empty-state p {
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--t-3);
+        margin: 8px auto 0;
+        max-width: 32ch;
+      }
+      .empty-state .btn {
+        margin-top: 16px;
+      }
+      /* the legacy `.empty` string used in a few older spots */
+      .empty {
+        padding: 24px 14px;
+        color: var(--t-4);
+        font-size: 12.5px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      /* ------------------------------------------------------------
+         15 · STATE CHIPS & MICRO-INTERACTIONS
+         ------------------------------------------------------------ */
+      .state-chip {
+        padding: 5px 9px;
+        font-size: 8.5px;
+        letter-spacing: 1px;
+        line-height: 1;
+        gap: 5px;
+      }
+      .state-chip:before {
+        width: 5px;
+        height: 5px;
+        flex: none;
+      }
+      .st-cleared {
+        animation: chipPop 0.34s cubic-bezier(0.3, 1.5, 0.5, 1);
+      }
+      @keyframes chipPop {
+        0% {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+        60% {
+          transform: scale(1.08);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .btn:active,
+      .template:active,
+      .h-item:active,
+      .start-btn:active {
+        transform: scale(0.98);
+      }
+      .btn,
+      .template,
+      .h-item,
+      .lib-row,
+      .row-item,
+      .pick-row,
+      .chip,
+      .seg button {
+        -webkit-tap-highlight-color: transparent;
+      }
+      .xp-track {
+        height: 8px;
+        background: var(--s-4);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .goal-progress {
+        background: var(--s-4);
+      }
+      /* respect the system "reduce motion" setting */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* ------------------------------------------------------------
+         16 · COMPLETION SCREEN
+         ------------------------------------------------------------ */
+      .completeCard {
+        border-radius: var(--r-xl) var(--r-xl) 0 0;
+        padding: 26px 20px calc(24px + env(safe-area-inset-bottom));
+        background:
+          radial-gradient(
+            circle at 50% -8%,
+            rgba(109, 130, 255, 0.24),
+            transparent 48%
+          ),
+          #0a0d14;
+      }
+      .cc-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 19px;
+        font-size: 25px;
+      }
+      .cc-title {
+        font-size: 25px;
+        letter-spacing: -0.9px;
+        margin-top: 12px;
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+      }
+      .cc-row {
+        gap: 10px;
+        padding: 13px 0;
+        border-color: var(--line);
+      }
+      .cc-row .n {
+        font-size: 13.5px;
+        font-weight: 850;
+        letter-spacing: -0.15px;
+      }
+      .cc-row .d {
+        font-size: 11px;
+        color: var(--t-4);
+        margin-top: 4px;
+      }
+      .completeCard .miniStats {
+        margin-top: 18px;
+      }
+      .completeCard .sectionHead {
+        margin-top: 24px;
+      }
+      .completeCard .btn.outline {
+        margin-top: 9px;
+      }
+      .xp-row {
+        font-size: 9.5px;
+        font-weight: 900;
+        letter-spacing: 0.8px;
+        color: var(--t-4);
+        margin-top: 9px;
+      }
+
+      /* ------------------------------------------------------------
+         17 · SMALL PHONES — nothing overlaps, nothing overflows
+         ------------------------------------------------------------ */
+      @media (max-width: 380px) {
+        :root {
+          --pad-screen: 15px;
+          --pad-card: 14px;
+        }
+        .title {
+          font-size: 29px;
+        }
+        .mission {
+          padding: 20px 17px;
+        }
+        .mission h2 {
+          font-size: 23px;
+        }
+        .live-stats {
+          gap: 12px;
+        }
+        .live-stats b {
+          font-size: 15px;
+        }
+        .ring {
+          width: 92px;
+          height: 92px;
+        }
+        .ring svg {
+          width: 92px;
+          height: 92px;
+        }
+        .ring-wrap {
+          gap: 15px;
+          padding: 18px 16px;
+        }
+        .ring .ring-face b {
+          font-size: 28px;
+        }
+        .ring-info .rank {
+          font-size: 21px;
+        }
+        .miniStat b {
+          font-size: 19px;
+        }
+        .miniStat span {
+          font-size: 8px;
+          letter-spacing: 0.4px;
+        }
+        .labels,
+        .setrow {
+          grid-template-columns: 30px 1fr 1fr 44px;
+          gap: 6px;
+        }
+        .setAssist {
+          margin-left: 36px;
+        }
+        .wday i {
+          width: 24px;
+          height: 24px;
+        }
+        .wday.on i:after {
+          font-size: 11px;
+        }
+        .rhythm-bar b {
+          font-size: 13.5px;
+        }
+        .h-date {
+          width: 38px;
+          padding-right: 10px;
+        }
+        .plan .price {
+          font-size: 20px;
+        }
+        .pro-shell h1,
+        .support-hero h1 {
+          font-size: 22px;
+        }
+        .cc-title {
+          font-size: 22px;
+        }
+        .bigNum {
+          font-size: 34px;
+        }
+        .seg button {
+          font-size: 10.5px;
+          padding: 10px 4px;
+        }
+        /* the target strip stacks so the numbers never squeeze */
+        .target-strip {
+          flex-wrap: wrap;
+          gap: 9px;
+        }
+        .ts-arrow {
+          display: none;
+        }
+        .ts-col {
+          flex: 1 1 40%;
+        }
+        .ts-right {
+          flex-basis: 100%;
+          margin-left: 0;
+          text-align: left;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding-top: 10px;
+          border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .ts-delta {
+          margin-top: 0;
+        }
+        .trow-line b {
+          font-size: 14px;
+        }
+        .trow-line b.tgt {
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 344px) {
+        .tab {
+          font-size: 7.5px !important;
+          letter-spacing: 0.2px;
+        }
+        .tab .ico svg {
+          width: 19px;
+          height: 19px;
+        }
+        .mission h2 {
+          font-size: 21px;
+        }
+        .trow-mark {
+          display: none;
+        }
+        .miniStat b {
+          font-size: 17px;
+        }
+        .plans {
+          grid-template-columns: 1fr;
+        }
+        #planMonthly:before {
+          display: none;
+        }
+        .mem-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="app">
@@ -4103,6 +6247,10 @@
             >
             <span class="ri-val" id="profileProStatus">VIEW</span>
           </button>
+        </div>
+
+        <div class="sectionHead"><h2>App</h2></div>
+        <div class="rows">
           <button class="row-item" onclick="goTab('Library')">
             <span class="ri-ico">≡</span>
             <span class="ri-main"
@@ -4254,6 +6402,7 @@
     </div>
     <div class="picker" id="picker">
       <div class="sheet">
+        <div class="sheet-grab" aria-hidden="true"></div>
         <div class="sheetHead">
           <div>
             <div class="kicker" id="pickerKicker">ADD MOVEMENT</div>
@@ -5008,10 +7157,21 @@
             )
             .join("");
       }
-      let athleteSettings = JSON.parse(
-        localStorage.getItem("irontrack_settings_v9") ||
-          '{"goal":"Build muscle","days":["Mon","Tue","Thu","Sat"],"units":"LB"}',
-      );
+      const defaultAthleteSettings = {
+        goal: "Build muscle",
+        days: ["Mon", "Tue", "Thu", "Sat"],
+        units: "LB",
+      };
+      /* a malformed or empty settings blob must not take the Profile
+         screen down with it — fall back instead of throwing */
+      let athleteSettings = defaultAthleteSettings;
+      try {
+        const parsed = JSON.parse(
+          localStorage.getItem("irontrack_settings_v9") || "null",
+        );
+        if (parsed && typeof parsed === "object")
+          athleteSettings = { ...defaultAthleteSettings, ...parsed };
+      } catch (e) {}
       function setGoal(goal) {
         athleteSettings.goal = goal;
         localStorage.setItem(
@@ -6287,7 +8447,7 @@
             return `<button class="h-item" onclick="openHistory(${i})">
               <span class="h-date"><b>${day}</b><span>${month}</span></span>
               <span class="h-body"><strong>${esc(w.name)}</strong>
-                <span class="meta" style="display:block">${w.exerciseCount} exercises · ${w.totalSets} sets</span>
+                <span class="meta" style="display:block">${w.exerciseCount} exercise${w.exerciseCount === 1 ? "" : "s"} · ${w.totalSets} set${w.totalSets === 1 ? "" : "s"}</span>
                 ${
                   tc || pr
                     ? `<span class="h-tags">${tc ? `<span class="state-chip st-cleared">${tc} CLEARED</span>` : ""}${pr ? `<span class="state-chip st-pr">${pr} PR</span>` : ""}</span>`
@@ -6680,6 +8840,315 @@
       setTimeout(() => {
         renderHome();
         renderProfilePro();
+      }, 0);
+    </script>
+    <script id="phase24-polish">
+      /* ============================================================
+         IRONTRACK — PHASE 24 POLISH
+         Presentation-only overrides layered on top of Phase 23.
+
+         Every function here replaces a Phase 23 *rendering* helper and
+         reuses the same globals, the same storage key and the same
+         data shapes. The targets engine, progression maths, history,
+         templates, exercise memory and backup format are untouched.
+         ============================================================ */
+
+      /* ---------- horizontal scrollers get an edge fade only while
+           they actually overflow, and it clears at the end ---------- */
+      function wireScrollers() {
+        document.querySelectorAll(".templates, .picker-chips").forEach((el) => {
+          el.classList.add("h-scroll");
+          const update = () => {
+            const over = el.scrollWidth - el.clientWidth > 4;
+            el.classList.toggle("is-scrollable", over);
+            el.classList.toggle(
+              "at-end",
+              over && el.scrollLeft >= el.scrollWidth - el.clientWidth - 4,
+            );
+          };
+          if (!el.dataset.scrollWired) {
+            el.dataset.scrollWired = "1";
+            el.addEventListener("scroll", update, { passive: true });
+          }
+          update();
+        });
+      }
+      window.addEventListener("resize", wireScrollers, { passive: true });
+
+      /* ---------- bar charts get readable values above each bar ---------- */
+      function decorateCharts() {
+        document.querySelectorAll(".chart .bar").forEach((bar) => {
+          if (bar.querySelector(".bar-val")) return;
+          const raw = bar.dataset.val || bar.getAttribute("title") || "";
+          const n = parseFloat(String(raw).replace(/,/g, ""));
+          if (!isFinite(n)) return;
+          const label = document.createElement("span");
+          label.className = "bar-val";
+          label.textContent =
+            n >= 10000
+              ? Math.round(n / 1000) + "k"
+              : n >= 1000
+                ? (n / 1000).toFixed(1) + "k"
+                : String(n);
+          bar.appendChild(label);
+        });
+      }
+
+      /* ---------- HOME: target rows carry a state chip, so the state
+           is recognisable without reading the whole line ---------- */
+      targetRowHtml = function (t, i) {
+        const markClass =
+          t.state === "LEVEL UP"
+            ? "lvl"
+            : t.state === "STALLING"
+              ? "stall"
+              : t.state === "NEW"
+                ? "new"
+                : "";
+        const mark =
+          t.state === "LEVEL UP"
+            ? "▲"
+            : t.state === "STALLING"
+              ? "≈"
+              : t.state === "NEW"
+                ? "＋"
+                : "◎";
+        const target = `<span class="tp-col tp-target"><i>TARGET</i><b>${esc(t.headline)}</b></span>`;
+        const progression =
+          t.prevWeight != null
+            ? `<span class="tp-col"><i>PREVIOUS</i><b>${fmtW(t.prevWeight)} × ${t.prevReps[0] ?? "—"}</b></span>` +
+              `<span class="tp-arrow" aria-hidden="true">→</span>` +
+              target
+            : target;
+        return `<div class="trow" style="animation-delay:${i * 45}ms">
+          <div class="trow-mark ${markClass}" aria-hidden="true">${mark}</div>
+          <div class="trow-body">
+            <div class="trow-head">
+              <span class="trow-name">${esc(t.name)}</span>
+              <span class="state-chip ${stateClass(t.state)}">${esc(t.state)}</span>
+            </div>
+            <div class="trow-prog">${progression}</div>
+            <div class="trow-note">${esc(t.note)}</div>
+          </div>
+        </div>`;
+      };
+
+      /* ---------- PROGRESS: volume bars expose their value ---------- */
+      volumeChart = function (hs) {
+        const recent = hs.slice(0, 8).reverse();
+        const max = Math.max(1, ...recent.map((w) => Number(w.totalVolume) || 0));
+        if (!recent.length)
+          return `<div class="empty">Complete a session to build your volume trend.</div>`;
+        return (
+          `<div class="chart">` +
+          recent
+            .map((w, i) => {
+              const v = Number(w.totalVolume) || 0;
+              return `<div class="bar${v >= max ? " best" : ""}" data-val="${v}" style="height:${Math.max(8, Math.round((v / max) * 100))}%;animation-delay:${i * 60}ms" title="${v.toLocaleString()} lb"></div>`;
+            })
+            .join("") +
+          `</div><div class="chart-x">` +
+          recent
+            .map((w) => {
+              const d = workoutDate(w);
+              return `<span>${d ? d.getMonth() + 1 + "/" + d.getDate() : ""}</span>`;
+            })
+            .join("") +
+          `</div>`
+        );
+      };
+
+      /* ---------- EXERCISE LIBRARY: scannable rows grouped by muscle
+           instead of 25 identical full-width cards ---------- */
+      function libraryMeta(name) {
+        return (
+          (typeof exerciseMeta !== "undefined" && exerciseMeta[name]) || [
+            "Custom",
+            "IronTrack",
+          ]
+        );
+      }
+      renderLibrary = function () {
+        const input = document.getElementById("librarySearch");
+        const el = document.getElementById("libraryList");
+        if (!el) return;
+        const typed = (input?.value || "").trim();
+        const q = typed.toLowerCase();
+        const all = [
+          ...library,
+          ...(typeof customExercises !== "undefined" ? customExercises : []),
+        ];
+        const rows = all.filter(
+          (x) =>
+            x.toLowerCase().includes(q) ||
+            libraryMeta(x).join(" ").toLowerCase().includes(q),
+        );
+
+        const count = document.getElementById("libraryCount");
+        if (count)
+          count.textContent =
+            rows.length + (rows.length === 1 ? " MOVEMENT" : " MOVEMENTS");
+
+        const exact = all.some((x) => x.toLowerCase() === q);
+        const createBtn = typed && !exact
+          ? `<button class="btn addExercise" style="margin-top:12px" onclick="createCustomExercise()">＋ Create “${esc(typed)}”</button>`
+          : "";
+
+        if (!rows.length) {
+          el.innerHTML =
+            `<div class="empty-state"><div class="es-ico">⌕</div><strong>No movement found</strong><p>Nothing in the library matches “${esc(typed)}”. Create it as a custom exercise and IronTrack will start tracking targets for it.</p></div>` +
+            createBtn;
+          return;
+        }
+
+        /* group by muscle, keeping the library's own ordering */
+        const groups = [];
+        rows.forEach((name) => {
+          const muscle = libraryMeta(name)[0];
+          let g = groups.find((x) => x.muscle === muscle);
+          if (!g) groups.push((g = { muscle, items: [] }));
+          g.items.push(name);
+        });
+
+        el.innerHTML =
+          `<div class="lib-list">` +
+          groups
+            .map((g) => {
+              const head =
+                groups.length > 1
+                  ? `<span class="lib-group">${esc(g.muscle)}</span>`
+                  : "";
+              return (
+                head +
+                g.items
+                  .map((name) => {
+                    const m = libraryMeta(name);
+                    const t = computeTarget(name);
+                    return `<button class="lib-row" onclick="addLibraryExercise('${escJs(name)}')">
+                      <span class="lib-main">
+                        <span class="lib-name">${esc(name)}</span>
+                        <span class="lib-tags">${head ? "" : `<i>${esc(m[0])}</i>`}<i>${esc(m[1])}</i>${
+                          t.weight != null
+                            ? `<i class="tgt">Target ${esc(t.headline)}</i>`
+                            : ""
+                        }</span>
+                      </span>
+                      <span class="lib-add" aria-hidden="true">＋</span>
+                    </button>`;
+                  })
+                  .join("")
+              );
+            })
+            .join("") +
+          `</div>` +
+          createBtn;
+      };
+      addLibraryExercise = function (name) {
+        exercises.push({ name, sets: [["", "", 0]], notes: "" });
+        persist();
+        render();
+        goTab("Workout");
+        toast(name + " added");
+      };
+      createCustomExercise = function () {
+        const input = document.getElementById("librarySearch");
+        const n = (input?.value || "").trim();
+        if (!n) return;
+        customExercises = [...new Set([...customExercises, n])];
+        localStorage.setItem(
+          "irontrack_custom_v9",
+          JSON.stringify(customExercises),
+        );
+        if (input) input.value = n;
+        renderLibrary();
+        toast("“" + n + "” added to your library");
+      };
+
+      /* ---------- PICKER: the same scannable row treatment ---------- */
+      renderPicker = function () {
+        const list = document.getElementById("pickerList");
+        if (!list) return;
+        const typed = (document.getElementById("search")?.value || "").trim();
+        const q = typed.toLowerCase();
+        const all = [
+          ...library,
+          ...(typeof customExercises !== "undefined" ? customExercises : []),
+        ];
+        const rows = all.filter(
+          (x) =>
+            x.toLowerCase().includes(q) ||
+            libraryMeta(x).join(" ").toLowerCase().includes(q),
+        );
+        if (!rows.length) {
+          list.innerHTML = `<div class="empty-state" style="padding:26px 18px"><div class="es-ico">⌕</div><strong>No match</strong><p>Nothing matches “${esc(typed)}”. Add it from the exercise library on your profile to track it.</p></div>`;
+          return;
+        }
+        list.innerHTML = rows
+          .map((name) => {
+            const m = libraryMeta(name);
+            const t = computeTarget(name);
+            return `<button class="pick-row" onclick="chooseExercise('${escJs(name)}')">
+              <span class="lib-main">
+                <span class="lib-name">${esc(name)}</span>
+                <span class="lib-tags"><i>${esc(m[0])}</i><i>${esc(m[1])}</i>${
+                  t.weight != null
+                    ? `<i class="tgt">Target ${esc(t.headline)}</i>`
+                    : ""
+                }</span>
+              </span>
+              <span class="lib-add" aria-hidden="true">＋</span>
+            </button>`;
+          })
+          .join("");
+      };
+
+      /* ---------- the exercise metadata line wraps at its separators,
+           never in the middle of "8-12 reps" or "rest 1:30" ---------- */
+      function tidyExerciseSubs() {
+        document.querySelectorAll("#exerciseList .ex-sub").forEach((el) => {
+          if (el.dataset.tidied) return;
+          el.dataset.tidied = "1";
+          el.textContent = el.textContent
+            .split(" · ")
+            .map((part) => part.replace(/ /g, "\u00A0"))
+            .join(" · ");
+        });
+      }
+
+      /* ---------- run the presentation passes after each render ---------- */
+      (function attachPolishPasses() {
+        const wrap = (name, after) => {
+          const original = window[name];
+          if (typeof original !== "function") return;
+          window[name] = function () {
+            const out = original.apply(this, arguments);
+            try {
+              after();
+            } catch (e) {}
+            return out;
+          };
+        };
+        wrap("renderProgress", () => {
+          decorateCharts();
+          wireScrollers();
+        });
+        wrap("renderHome", wireScrollers);
+        wrap("render", tidyExerciseSubs);
+        wrap("renderTemplates", wireScrollers);
+        wrap("openPicker", () => {
+          const s = document.getElementById("search");
+          if (s) setTimeout(() => s.focus({ preventScroll: true }), 90);
+        });
+      })();
+
+      /* ---------- initial pass ---------- */
+      wireScrollers();
+      decorateCharts();
+      tidyExerciseSubs();
+      setTimeout(() => {
+        wireScrollers();
+        decorateCharts();
+        tidyExerciseSubs();
       }, 0);
     </script>
   </body>
