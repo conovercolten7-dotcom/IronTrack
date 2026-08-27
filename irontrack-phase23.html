@@ -4066,6 +4066,544 @@
         }
       }
     </style>
+    <style id="phase25-clarity">
+      /* ============================================================
+         IRONTRACK — CLARITY PASS
+         Target presentation, state legibility, and a shorter
+         exercise card. Tokens and rhythm inherited from phase 23.
+         ============================================================ */
+
+      /* ---- state chips: icon + label, never colour alone ---------------- */
+      .state-chip.has-ico:before {
+        display: none;
+      }
+      .state-chip .ci {
+        font-style: normal;
+        font-size: 10px;
+        line-height: 1;
+        opacity: 0.95;
+      }
+      /* A deload is a stronger signal than a stall, so it reads warmer/redder. */
+      .st-deload {
+        color: #ff8b8b;
+        background: rgba(255, 100, 120, 0.13);
+        border-color: rgba(255, 100, 120, 0.34);
+      }
+      .st-hold {
+        color: #a8b2c4;
+        background: #141a25;
+        border-color: var(--line2);
+      }
+
+      /* ---- target strip: three stacked rows, fixed reading order -------- */
+      .target-strip {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+        padding: 13px;
+      }
+      .ts-grid {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .ts-grid .ts-col {
+        flex: 1;
+        min-width: 0;
+      }
+      .ts-col b {
+        overflow-wrap: anywhere;
+      }
+      .ts-target b {
+        font-size: 19px;
+      }
+      .ts-foot {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      /* The delta pill — the single number that says how much harder today is. */
+      .ts-delta {
+        margin-right: auto;
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line2);
+        border-radius: 999px;
+        background: #0a0d13;
+        padding: 5px 10px;
+        font-size: 10px;
+        font-weight: 1000;
+        letter-spacing: 0.7px;
+        color: #cdd4e2;
+        font-variant-numeric: tabular-nums;
+      }
+      .is-cleared .ts-delta {
+        color: var(--good);
+        border-color: rgba(47, 217, 142, 0.34);
+        background: var(--good-soft);
+      }
+      .is-close .ts-delta {
+        color: var(--gold);
+        border-color: rgba(255, 181, 71, 0.32);
+        background: var(--gold-soft);
+      }
+      .is-deload .ts-delta {
+        color: #ff8b8b;
+        border-color: rgba(255, 100, 120, 0.3);
+      }
+      .ts-pr {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(255, 181, 71, 0.42);
+        border-radius: 999px;
+        background: var(--gold-soft);
+        color: var(--gold);
+        padding: 5px 9px;
+        font-size: 9.5px;
+        font-weight: 1000;
+        letter-spacing: 0.8px;
+        animation: popIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+      }
+      .ts-pr[hidden] {
+        display: none;
+      }
+      .ts-rec {
+        flex-basis: auto;
+        margin-top: 0;
+        padding-top: 9px;
+        border-top: 1px solid rgba(109, 130, 255, 0.15);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .is-deload {
+        background: linear-gradient(120deg, rgba(255, 100, 120, 0.1), transparent);
+        border-color: rgba(255, 100, 120, 0.3);
+      }
+      .is-deload .ts-rec {
+        color: #ffb0b0;
+        border-top-color: rgba(255, 100, 120, 0.2);
+      }
+      .is-pr {
+        border-color: rgba(255, 181, 71, 0.4);
+      }
+
+      /* The cleared moment: one fast pulse, no confetti. */
+      @keyframes clearedFlash {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(47, 217, 142, 0.4);
+        }
+        38% {
+          transform: scale(1.012);
+          box-shadow: 0 0 0 7px rgba(47, 217, 142, 0.14);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(47, 217, 142, 0);
+        }
+      }
+      .target-strip.just-cleared {
+        animation: clearedFlash 0.62s cubic-bezier(0.22, 0.9, 0.3, 1);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .target-strip.just-cleared {
+          animation: none;
+        }
+      }
+
+      /* ---- exercise card: shorter, and safe with long names ------------- */
+      .ex-title {
+        min-width: 0;
+      }
+      .ex-name {
+        overflow-wrap: anywhere;
+        line-height: 1.2;
+      }
+      .ex-sub {
+        overflow-wrap: anywhere;
+      }
+      .ex-card {
+        padding: 15px;
+      }
+      .ex-card.is-record {
+        border-color: rgba(255, 181, 71, 0.32);
+      }
+      .e1rm-strip.best {
+        border-color: rgba(255, 181, 71, 0.32);
+        background: var(--gold-soft);
+      }
+      .e1rm-strip.best .e1rm-label {
+        color: var(--gold);
+      }
+      .labels {
+        margin: 13px 0 7px;
+      }
+      /* Set assist collapses to one tight line; delete is an icon, not a word. */
+      .setAssist {
+        margin: -1px 0 7px 42px;
+        min-height: 15px;
+      }
+      .setAssist .prev {
+        font-size: 10px;
+      }
+      .setDel {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        border-radius: 7px;
+        border: 0;
+        background: transparent;
+        color: var(--muted2);
+        font-size: 11px;
+        font-weight: 900;
+        line-height: 1;
+      }
+      .setDel:active {
+        background: rgba(255, 100, 120, 0.14);
+        color: var(--danger);
+      }
+      .btn.ghost.addSet {
+        min-height: 44px;
+        margin-top: 4px;
+        font-size: 13px;
+      }
+      .ex-foot {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-top: 11px;
+      }
+      .ex-foot .swap {
+        flex: 1;
+        min-width: 92px;
+        text-align: center;
+        padding: 9px 8px;
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: #0a0d13;
+        font-size: 11px;
+      }
+      .ex-foot .swap.on {
+        color: #9bb0ff;
+        border-color: rgba(109, 130, 255, 0.32);
+      }
+      /* A movement carrying a plan invites the tap rather than waiting to be found. */
+      .ex-foot .swap.alert {
+        color: var(--warn);
+        border-color: rgba(255, 138, 91, 0.34);
+        background: rgba(255, 138, 91, 0.08);
+      }
+
+      /* ---- plan blocks for stalling / deload / hold --------------------- */
+      .plan-block {
+        border: 1px solid var(--line2);
+        border-radius: 15px;
+        background: #0a0d13;
+        padding: 14px;
+        margin-bottom: 13px;
+      }
+      .plan-head {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .plan-head i {
+        width: 26px;
+        height: 26px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        font-style: normal;
+        font-size: 13px;
+        font-weight: 1000;
+      }
+      .plan-head span {
+        font-size: 10px;
+        font-weight: 1000;
+        letter-spacing: 1.3px;
+      }
+      .plan-head b {
+        margin-left: auto;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+      }
+      .plan-block p {
+        margin-top: 10px;
+        font-size: 12px;
+        line-height: 1.55;
+        color: #b6bece;
+      }
+      .plan-today {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 11px;
+        padding: 10px 12px;
+        border-radius: 11px;
+        background: #11151d;
+        border: 1px solid var(--line);
+      }
+      .plan-today span {
+        font-size: 8.5px;
+        font-weight: 1000;
+        letter-spacing: 1.2px;
+        color: var(--muted2);
+      }
+      .plan-today b {
+        margin-left: auto;
+        font-size: 15px;
+        font-weight: 1000;
+        font-variant-numeric: tabular-nums;
+      }
+      .plan-action {
+        margin-top: 11px !important;
+        font-size: 11.5px !important;
+        color: var(--muted) !important;
+      }
+      .plan-action span {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 8.5px;
+        font-weight: 1000;
+        letter-spacing: 1.2px;
+        color: var(--muted2);
+      }
+      .plan-stall .plan-head i {
+        background: rgba(255, 138, 91, 0.14);
+        color: var(--warn);
+      }
+      .plan-stall .plan-head span {
+        color: var(--warn);
+      }
+      .plan-stall {
+        border-color: rgba(255, 138, 91, 0.28);
+      }
+      .plan-deload .plan-head i {
+        background: rgba(255, 100, 120, 0.14);
+        color: #ff8b8b;
+      }
+      .plan-deload .plan-head span {
+        color: #ff8b8b;
+      }
+      .plan-deload {
+        border-color: rgba(255, 100, 120, 0.28);
+      }
+      .plan-hold .plan-head i {
+        background: #141a25;
+        color: #a8b2c4;
+      }
+      .plan-hold .plan-head span {
+        color: #a8b2c4;
+      }
+
+      /* ---- home target rows -------------------------------------------- */
+      .trow-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .trow-top .trow-name {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .trow-top .state-chip {
+        flex: none;
+      }
+      .trow-line {
+        flex-wrap: wrap;
+        row-gap: 4px;
+      }
+      .trow-line b.now {
+        color: #fff;
+      }
+      .trow-delta {
+        border: 1px solid var(--line2);
+        border-radius: 999px;
+        background: #0a0d13;
+        padding: 3px 7px;
+        font-size: 9px;
+        font-weight: 1000;
+        letter-spacing: 0.5px;
+        color: #9bb0ff;
+      }
+
+      /* ---- progress: target performance --------------------------------- */
+      .tp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .tp {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #0a0d13;
+        padding: 13px 10px;
+        text-align: center;
+      }
+      .tp b {
+        display: block;
+        font-size: 24px;
+        font-weight: 1000;
+        font-variant-numeric: tabular-nums;
+      }
+      .tp span {
+        display: block;
+        margin-top: 4px;
+        font-size: 8.5px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        color: var(--muted2);
+      }
+      .tp.good b {
+        color: var(--good);
+      }
+      .tp.gold b {
+        color: var(--gold);
+      }
+      .tp.warn b {
+        color: var(--warn);
+      }
+      .tp-note {
+        display: flex;
+        gap: 9px;
+        margin-top: 12px;
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .tp-note i {
+        flex: none;
+        font-style: normal;
+        font-weight: 1000;
+        color: #9bb0ff;
+      }
+
+      /* ---- progress: 1RM trend ------------------------------------------ */
+      .onerm-trend {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 13px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .onerm-seq {
+        font-size: 13px;
+        font-weight: 900;
+        color: #b6bece;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.2px;
+      }
+      .onerm-gain {
+        font-size: 11px;
+        font-weight: 900;
+        color: var(--muted);
+      }
+      .onerm-gain.up {
+        color: var(--good);
+      }
+      .onerm-gain.down {
+        color: var(--warn);
+      }
+
+      /* ---- completion rows ---------------------------------------------- */
+      .cc-set {
+        margin-top: 3px;
+        font-size: 14px;
+        font-weight: 1000;
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+      }
+      .cc-marks {
+        margin-left: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 5px;
+        flex: none;
+      }
+
+      /* ---- keyboard clearance -------------------------------------------
+         When a field takes focus the browser scrolls it into view; these
+         margins keep it clear of the fixed tab bar and the live header. */
+      .inp,
+      .note,
+      .workout-name {
+        scroll-margin-bottom: 130px;
+        scroll-margin-top: 80px;
+      }
+
+      /* Totals under each side of the strip, so a rep added to a later set is
+         visible rather than hidden behind the set-one headline. */
+      .ts-sub {
+        display: block;
+        margin-top: 3px;
+        font-size: 9.5px;
+        font-weight: 800;
+        color: var(--muted2);
+        font-variant-numeric: tabular-nums;
+      }
+      .ts-target .ts-sub {
+        color: #93a3ff;
+      }
+
+      /* The rest dock and the toast both live above the tab bar; when the dock is
+         up the toast steps over it instead of landing underneath. */
+      body.timer-on .toast {
+        bottom: 210px;
+      }
+
+      /* ---- density pass -------------------------------------------------
+         Every pixel here is a pixel between a tired lifter and their next set,
+         so the card is trimmed everywhere it can be without losing meaning. */
+      .ts-col b {
+        margin-top: 2px;
+      }
+      .ts-target b {
+        font-size: 18px;
+      }
+      .target-strip {
+        gap: 8px;
+      }
+      .setAssist {
+        margin: -1px 0 5px 42px;
+        min-height: 13px;
+      }
+      .setAssist .prev {
+        font-size: 9.5px;
+      }
+      .ex-foot {
+        margin-top: 9px;
+      }
+      .ex-foot .swap {
+        padding: 8px;
+      }
+      .trow.no-mark {
+        padding-left: 0;
+      }
+
+      @media (max-width: 360px) {
+        .ts-target b {
+          font-size: 17px;
+        }
+        .ex-foot .swap {
+          min-width: 0;
+          font-size: 10px;
+        }
+        .setAssist {
+          margin-left: 0;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="app">
@@ -4295,9 +4833,9 @@
         </div>
         <div class="version-card">
           <div class="kicker">BUILD</div>
-          <strong>0.24.0-beta.24</strong>
+          <strong>0.25.0-beta.25</strong>
           <div class="meta">
-            Package com.irontrack.app • smart-target engine beta
+            Package com.irontrack.app • target clarity beta
           </div>
         </div>
       </section>
@@ -5715,6 +6253,29 @@
           "LEVEL UP": "▲", STALLING: "≈", DELOAD: "▼", HOLD: "=", NEW: "＋", READY: "◎",
         };
 
+        /* Every state carries an icon and a short supporting phrase as well as a
+           colour, so the state is still readable to a colour-blind user, in bright
+           gym lighting, or at a glance from arm's length. */
+        const STATE_ICON = {
+          READY: "◎", CLEARED: "✓", CLOSE: "◐", "LEVEL UP": "▲", STALLING: "≈",
+          DELOAD: "▼", HOLD: "=", NEW: "＋", PR: "★", BASELINE: "＋", MISSED: "○",
+        };
+        const STATE_WORD = {
+          READY: "Beat this today",
+          CLEARED: "Target cleared",
+          CLOSE: "Nearly there",
+          "LEVEL UP": "Weight goes up",
+          STALLING: "Break the plateau",
+          DELOAD: "Reset & rebuild",
+          HOLD: "Repeat, cleaner",
+          NEW: "Baseline session",
+        };
+        /* One chip, everywhere. Keeping this in a single place is what stops the
+           workout card, the home list and the summary drifting apart. */
+        const chipHtml = (state, id) =>
+          `<span class="state-chip has-ico ${stateClass(state)}"${id ? ` id="${id}"` : ""}>` +
+          `<i class="ci">${STATE_ICON[state] || "◎"}</i>${state}</span>`;
+
         /* =========================================================================
            7. DATE / WEEK HELPERS
            ========================================================================= */
@@ -6069,19 +6630,27 @@
           },
 
           /* One row in the Home "today's targets" list. */
+          /* One line per movement on Home. Reads left to right as "what I did →
+             what I owe today", with the state on the right. The explanation line is
+             only printed when the state is something other than a plain rep bump,
+             because on a normal day the delta pill already says everything. */
           targetRow(t, i) {
-            const markClass = { "LEVEL UP": "lvl", STALLING: "stall", DELOAD: "stall", NEW: "new" }[t.state] || "";
-            const mark = STATE_MARK[t.state] || "◎";
-            return `<div class="trow" style="animation-delay:${i * 45}ms">
-              <div class="trow-mark ${markClass}">${mark}</div>
+            const delta = this.deltaText(t, { status: "PENDING" });
+            const needsWords = t.state !== "READY" && t.state !== "LEVEL UP";
+            return `<div class="trow no-mark" style="animation-delay:${i * 45}ms">
               <div class="trow-body">
-                <div class="trow-name">${esc(t.name)}</div>
+                <div class="trow-top">
+                  <span class="trow-name">${esc(t.name)}</span>
+                  ${chipHtml(t.state)}
+                </div>
                 <div class="trow-line">${
                   t.prevWeight != null
-                    ? `<span>Prev</span><b>${Calc.fmt(t.prevWeight)} × ${t.prevReps[0] ?? "—"}</b><span class="arrow">→</span><span>Target</span><b style="color:#fff">${esc(t.headline)}</b>`
-                    : `<b>${esc(t.headline)}</b>`
+                    ? `<b>${Calc.fmt(t.prevWeight)} × ${t.prevReps[0] ?? "—"}</b><span class="arrow">→</span><b class="now">${esc(t.headline)}</b>${
+                        delta ? `<span class="trow-delta">${esc(delta)}</span>` : ""
+                      }`
+                    : `<b class="now">${esc(t.headline)}</b>`
                 }</div>
-                <div class="trow-note">${esc(t.recommendation)}</div>
+                ${needsWords ? `<div class="trow-note">${esc(t.recommendation)}</div>` : ""}
               </div>
             </div>`;
           },
@@ -6117,81 +6686,135 @@
             this.live();
           },
 
+          /* One exercise card. Kept deliberately short: the header, the target, the
+             sets, and one row of secondary actions. Everything else — the reasoning,
+             the per-movement settings, the note — is behind a tap, because a card
+             you have to scroll past is a card that slows down logging. */
           exerciseCard(e, ei) {
             const t = Engine.target(e.name);
             const ev = Engine.evaluate(t, e.sets);
             const m = Store.memory(e.name);
             const c = catalogOf(e.name);
             const open = App.openWhy[e.name];
+            const noteOpen = App.openNote[e.name] === undefined ? !!e.notes : App.openNote[e.name];
 
             /* Best estimated 1RM logged today, falling back to the last session's,
-               so the card always has a strength number on it. */
+               so the card always carries a strength number. It rides in the subtitle
+               rather than its own row until it becomes a record — then it earns one. */
             const todayBest = Calc.bestE1rm(e.sets.filter(Calc.valid)).value;
             const e1rm = Math.round(todayBest || t.e1rm || 0);
-            const pr = Store.state.prs[e.name];
-            const prE1rm = pr ? Math.round(pr.e1rm || Calc.e1rm(pr.weight, pr.reps)) : 0;
+            const isPr = this.isNewPr(e.name, ev);
 
-            return `<div class="card ex-card" data-ei="${ei}" style="animation-delay:${Math.min(ei * 40, 200)}ms">
+            return `<div class="card ex-card ${isPr ? "is-record" : ""}" data-ei="${ei}" style="animation-delay:${Math.min(ei * 40, 200)}ms">
               <div class="ex-head">
                 <div class="ex-idx">${ei + 1}</div>
                 <div class="ex-title">
                   <div class="ex-name">${esc(e.name)}</div>
-                  <div class="ex-sub">${esc(c.group)} · ${esc(c.gear)} · ${m.repLow}–${m.repHigh} reps · rest ${Calc.fmtTime(m.rest)}</div>
+                  <div class="ex-sub">${esc(c.group)} · ${m.repLow}–${m.repHigh} reps${e1rm ? ` · 1RM ${num(e1rm)} ${UNIT}` : ""}</div>
                 </div>
                 <button class="icon-btn danger" data-act="removeExercise" data-i="${ei}" aria-label="Remove ${esc(e.name)}">✕</button>
               </div>
               ${this.targetStrip(t, ev, ei)}
-              ${e1rm ? `<div class="e1rm-strip">
-                  <span class="e1rm-label">EST. 1RM</span>
-                  <b>${num(e1rm)} <i>${UNIT}</i></b>
-                  ${prE1rm ? `<span class="e1rm-pr ${e1rm >= prE1rm ? "beat" : ""}">${e1rm >= prE1rm ? "BEST EVER" : `BEST ${num(prE1rm)}`}</span>` : ""}
-                  <span class="e1rm-note">Epley · Brzycki average</span>
+              ${isPr ? `<div class="e1rm-strip best">
+                  <span class="e1rm-label">NEW RECORD</span>
+                  <b>${num(e1rm)} <i>${UNIT} est. 1RM</i></b>
+                  <span class="e1rm-pr beat">BEST EVER</span>
                 </div>` : ""}
-              <button class="why" data-act="toggleWhy" data-name="${esc(e.name)}">${open ? "▾" : "▸"} Why this target?</button>
-              ${open ? this.whyPanel(t, m) : ""}
               <div class="labels"><span>SET</span><span>WEIGHT</span><span>REPS</span><span>DONE</span></div>
               ${e.sets.map((s, si) => this.setRow(e, ei, s, si, t)).join("")}
-              <button class="btn ghost" data-act="addSet" data-i="${ei}">＋ Add set</button>
-              <input class="note" data-in="note" data-i="${ei}" value="${esc(e.notes || "")}" placeholder="Note for this exercise…">
+              <button class="btn ghost addSet" data-act="addSet" data-i="${ei}">＋ Add set</button>
+              ${noteOpen
+                ? `<input class="note" data-in="note" data-i="${ei}" value="${esc(e.notes || "")}" placeholder="Note for this exercise…">`
+                : ""}
               <div class="ex-foot">
-                <button class="swap" data-act="openSwap" data-i="${ei}">⇄ Swap exercise</button>
-                <button class="swap" data-act="toggleWhy" data-name="${esc(e.name)}">⚙ Exercise memory</button>
+                <button class="swap ${!open && (t.state === "STALLING" || t.state === "DELOAD" || t.state === "HOLD") ? "alert" : ""}" data-act="toggleWhy" data-name="${esc(e.name)}">${open ? "▾" : "?"} Why this target</button>
+                <button class="swap" data-act="openSwap" data-i="${ei}">⇄ Swap</button>
+                <button class="swap ${noteOpen ? "on" : ""}" data-act="toggleNote" data-name="${esc(e.name)}">✎ Note${!noteOpen && e.notes ? " •" : ""}</button>
               </div>
+              ${open ? this.whyPanel(t, m) : ""}
             </div>`;
           },
 
+          /* The target strip is the product in miniature, so it reads top-to-bottom
+             in the order a lifter actually asks the questions:
+               what did I do last time  →  what am I doing today  →  by how much
+               →  where does that leave me  →  why.
+             Three rows, fixed positions, same on every card. */
           targetStrip(t, ev, ei) {
             if (t.weight == null) {
               return `<div class="target-strip is-new" id="strip${ei}">
-                <div class="ts-col"><span class="ts-label">NO HISTORY YET</span><b>First session</b></div>
-                <div class="ts-right"><span class="state-chip st-new" id="chip${ei}">NEW</span></div>
+                <div class="ts-grid">
+                  <div class="ts-col ts-target"><span class="ts-label">FIRST SESSION</span><b>Set your baseline</b></div>
+                </div>
+                <div class="ts-foot">
+                  <span class="ts-delta" id="delta${ei}">NO HISTORY YET</span>
+                  ${chipHtml("NEW", "chip" + ei)}
+                </div>
+                <div class="ts-rec" id="rec${ei}">${esc(t.recommendation)}</div>
               </div>`;
             }
-            const stripState =
-              ev.status === "CLEARED" ? "is-cleared"
-              : ev.status === "CLOSE" ? "is-close"
-              : t.state === "STALLING" || t.state === "DELOAD" ? "is-stalling"
-              : "";
-            const chip = ev.status === "CLEARED" ? "CLEARED" : ev.status === "CLOSE" ? "CLOSE" : t.state;
-            return `<div class="target-strip ${stripState}" id="strip${ei}">
-              <div class="ts-col"><span class="ts-label">PREVIOUS</span><b>${Calc.fmt(t.prevWeight)} × ${t.prevReps[0] ?? "—"}</b></div>
-              <div class="ts-arrow">→</div>
-              <div class="ts-col ts-target"><span class="ts-label">CLEAR THIS TARGET</span><b>${esc(t.headline)}</b></div>
-              <div class="ts-right">
-                <span class="state-chip ${stateClass(chip)}" id="chip${ei}">${chip}</span>
+            const status = ev.status === "CLEARED" ? "CLEARED" : ev.status === "CLOSE" ? "CLOSE" : t.state;
+            /* On a multi-set prescription the headline only quotes set one, so
+               "95 × 6 → 95 × 6" can look like nothing changed when a rep was in fact
+               added to set three. The totals underneath are what make the delta
+               pill legible. */
+            const multi = (t.sets || []).length > 1;
+            const prevSub = multi ? `${t.prevTotal} total reps` : "";
+            const todaySub = multi ? `${t.targetTotal} total reps` : "";
+            return `<div class="target-strip ${this.stripClass(t, ev)}" id="strip${ei}">
+              <div class="ts-grid">
+                <div class="ts-col"><span class="ts-label">LAST TIME</span><b>${Calc.fmt(t.prevWeight)} × ${t.prevReps[0] ?? "—"}</b>${prevSub ? `<span class="ts-sub">${prevSub}</span>` : ""}</div>
+                <div class="ts-arrow">→</div>
+                <div class="ts-col ts-target"><span class="ts-label">TODAY</span><b>${esc(t.headline)}</b>${todaySub ? `<span class="ts-sub">${todaySub}</span>` : ""}</div>
               </div>
-              <div class="ts-rec" id="delta${ei}">${esc(this.deltaText(t, ev))}</div>
+              <div class="ts-foot">
+                <span class="ts-delta" id="delta${ei}">${esc(this.deltaText(t, ev))}</span>
+                <span class="ts-pr" id="pr${ei}" ${this.isNewPr(t.name, ev) ? "" : "hidden"}>★ NEW PR</span>
+                ${chipHtml(status, "chip" + ei)}
+              </div>
+              <div class="ts-rec" id="rec${ei}">${esc(this.recText(t, ev))}</div>
             </div>`;
           },
 
+          /* Which visual treatment the whole strip wears. */
+          stripClass(t, ev) {
+            if (ev.status === "CLEARED") return "is-cleared";
+            if (ev.status === "CLOSE") return "is-close";
+            if (t.state === "DELOAD") return "is-deload";
+            if (t.state === "STALLING") return "is-stalling";
+            return "";
+          },
+
+          /* The delta pill: the single number that says how much harder today is
+             than last time — or, once the work is in, how much better it went. */
           deltaText(t, ev) {
-            if (!t || t.weight == null) return "";
+            if (!t || t.weight == null) return "NO HISTORY YET";
+            const U = UNIT.toUpperCase();
             if (ev.status === "CLEARED") {
-              if (ev.viaStrength) return `NEW BEST ${num(ev.e1rm)}`;
-              return ev.gain > 0 ? `+${plural(ev.gain, "REP").toUpperCase()}` : "TARGET MET";
+              if (ev.viaStrength) return `NEW BEST ${num(ev.e1rm)} ${U}`;
+              return ev.gain > 0 ? `+${plural(ev.gain, "REP").toUpperCase()} VS LAST TIME` : "TARGET MET";
             }
             if (ev.status === "CLOSE") return `${plural(ev.short, "REP").toUpperCase()} TO GO`;
-            return t.recommendation ? t.recommendation.toUpperCase() : "";
+
+            /* Nothing logged yet — describe the prescription itself. */
+            const dw = t.weight - t.prevWeight;
+            if (dw > 0) return `+${Calc.fmt(dw)} ${U}`;
+            if (dw < 0) return `\u2212${Calc.fmt(Math.abs(dw))} ${U}`;
+            const dr = (t.targetTotal || 0) - (t.prevTotal || 0);
+            if (dr > 0) return `+${plural(dr, "REP").toUpperCase()}`;
+            return "SAME WEIGHT · SAME REPS";
+          },
+
+          /* The supporting line under the chip. It is deliberately absent on the
+             ordinary states: when the pill already reads "+1 REP" and the chip reads
+             "READY", a third line saying the same thing in words is just height
+             between the lifter and the set they came here to do. It appears only
+             where the state genuinely needs explaining. */
+          recText(t, ev) {
+            if (ev.status === "CLEARED") return "";
+            if (ev.status === "CLOSE") return `So close — ${t.recommendation.toLowerCase()}`;
+            if (t.state === "READY" || t.state === "LEVEL UP") return "";
+            return STATE_WORD[t.state] ? `${STATE_WORD[t.state]} · ${t.recommendation}` : t.recommendation;
           },
 
           /* One logging row plus its assist line and (once completed) its RPE strip. */
@@ -6214,10 +6837,10 @@
               <div class="setAssist">
                 <span class="prev">${
                   prev
-                    ? `Previous <b>${Calc.fmt(Calc.w(prev))} × ${Calc.r(prev)}</b>${goal ? ` · target <b>${goal} reps</b>` : ""}`
+                    ? `Previous <b>${Calc.fmt(Calc.w(prev))} × ${Calc.r(prev)}</b>`
                     : goal ? `Target <b>${goal} reps</b>` : "No previous set"
                 }</span>
-                <button data-act="removeSet" data-i="${ei}" data-j="${si}">Delete</button>
+                <button class="setDel" data-act="removeSet" data-i="${ei}" data-j="${si}" aria-label="Delete set ${si + 1}">✕</button>
               </div>
               ${done ? this.rpeRow(ei, si, rpe, rest) : ""}`;
           },
@@ -6238,6 +6861,41 @@
             </div>`;
           },
 
+          /* Stalls and deloads are the engine's most opinionated calls, so they get
+             stated plainly: what it saw, what today is, what to do about it. The
+             tone matters — this is a training partner pointing something out, not
+             an app issuing orders, so it always ends with the user's options. */
+          planBlock(t) {
+            if (t.state === "STALLING") {
+              const n = (t.trendTotals || []).length;
+              return `<div class="plan-block plan-stall">
+                <div class="plan-head"><i>≈</i><span>STALLING</span><b>${Calc.fmt(t.weight)} ${UNIT}</b></div>
+                <p>You have repeated this weight for ${plural(n, "session")} without increasing total reps${
+                  (t.trendTotals || []).length > 1 ? ` (${t.trendTotals.slice().reverse().join(" → ")})` : ""
+                }.</p>
+                <div class="plan-today"><span>TODAY</span><b>Beat ${t.prevTotal} total reps</b></div>
+                <p class="plan-action"><span>Suggested action</span>Keep the weight and focus on cleaner, more controlled reps. If it still will not move next session, IronTrack will offer a reset.</p>
+              </div>`;
+            }
+            if (t.state === "DELOAD") {
+              return `<div class="plan-block plan-deload">
+                <div class="plan-head"><i>▼</i><span>RESET &amp; REBUILD</span><b>${Calc.fmt(t.prevWeight)} → ${Calc.fmt(t.weight)} ${UNIT}</b></div>
+                <p>Your last sessions have stayed flat at very high effort, which usually points to accumulated fatigue rather than a lack of effort.</p>
+                <div class="plan-today"><span>TODAY</span><b>${esc(t.headline)}</b></div>
+                <p class="plan-action"><span>Why smaller is better here</span>This reduction gives you room to rebuild momentum instead of forcing another maximal session. Most lifters are back past ${Calc.fmt(t.prevWeight)} ${UNIT} within two or three sessions.</p>
+              </div>`;
+            }
+            if (t.state === "HOLD") {
+              return `<div class="plan-block plan-hold">
+                <div class="plan-head"><i>=</i><span>HOLD</span><b>${Calc.fmt(t.weight)} ${UNIT}</b></div>
+                <p>Your last sets were at or near maximal effort while still short of the top of the rep range.</p>
+                <div class="plan-today"><span>TODAY</span><b>${esc(t.headline)}</b></div>
+                <p class="plan-action"><span>Suggested action</span>Repeat the same numbers and aim to finish nearer RPE 8. Making today feel easier is the progress.</p>
+              </div>`;
+            }
+            return "";
+          },
+
           /* The "why" panel: the engine's reasoning plus the per-movement settings
              that reasoning is based on. Editing anything here re-runs the engine. */
           whyPanel(t, m) {
@@ -6249,8 +6907,10 @@
             if (t.trendTotals && t.trendTotals.length > 1)
               signals.push(`<span class="sig"><i>TREND</i>${t.trendTotals.slice().reverse().join(" → ")} reps</span>`);
 
+            const plan = this.planBlock(t);
             return `<div class="why-panel">
-              <p>${esc(t.reason)}</p>
+              ${plan}
+              ${plan ? "" : `<p>${esc(t.reason)}</p>`}
               ${signals.length ? `<div class="sig-row">${signals.join("")}</div>` : ""}
               <div class="mem-grid">
                 <div class="mem-item"><span>REP RANGE</span><div class="mem-row">
@@ -6287,28 +6947,59 @@
             const lv = el("liveVolume"); if (lv) lv.textContent = num(volume);
           },
 
-          /* Patch one target strip in place, without touching the inputs above it. */
+          /* Has today's work beaten the stored record for this movement? */
+          isNewPr(name, ev) {
+            const ex = Store.session.exercises.find((x) => x.name === name);
+            if (!ex) return false;
+            const best = Calc.bestE1rm(ex.sets.filter(Calc.valid)).value;
+            if (!best) return false;
+            const pr = Store.state.prs[name];
+            return best > (pr ? pr.e1rm || Calc.e1rm(pr.weight, pr.reps) : 0);
+          },
+
+          /* Patch one target strip in place, without touching the inputs above it.
+             This runs on every keystroke, so it only ever writes the four nodes
+             that can actually change — never the surrounding markup. */
           refreshStrip(ei) {
             const e = Store.session.exercises[ei];
             if (!e) return;
             const t = Engine.target(e.name);
             const ev = Engine.evaluate(t, e.sets);
-            const strip = el("strip" + ei), chip = el("chip" + ei), delta = el("delta" + ei);
+            const strip = el("strip" + ei), chip = el("chip" + ei);
             if (!strip || !chip) return;
 
             const wasCleared = strip.classList.contains("is-cleared");
-            strip.classList.remove("is-cleared", "is-close", "is-stalling");
-            if (ev.status === "CLEARED") strip.classList.add("is-cleared");
-            else if (ev.status === "CLOSE") strip.classList.add("is-close");
-            else if (t.state === "STALLING" || t.state === "DELOAD") strip.classList.add("is-stalling");
+            strip.classList.remove("is-cleared", "is-close", "is-stalling", "is-deload");
+            const cls = this.stripClass(t, ev);
+            if (cls) strip.classList.add(cls);
 
-            const label = ev.status === "CLEARED" ? "CLEARED" : ev.status === "CLOSE" ? "CLOSE" : t.state;
-            chip.textContent = label;
-            chip.className = "state-chip " + stateClass(label);
+            const status = ev.status === "CLEARED" ? "CLEARED" : ev.status === "CLOSE" ? "CLOSE" : t.state;
+            chip.outerHTML = chipHtml(status, "chip" + ei);
+
+            const delta = el("delta" + ei);
             if (delta) delta.textContent = this.deltaText(t, ev);
+            const rec = el("rec" + ei);
+            if (rec) rec.textContent = this.recText(t, ev);
 
-            /* Fire the celebration exactly once, on the transition into cleared. */
-            if (!wasCleared && ev.status === "CLEARED") Feedback.cleared();
+            /* A personal record is a bigger moment than clearing a target, so it
+               gets its own badge and its own tone. */
+            const isPr = this.isNewPr(e.name, ev);
+            const prBadge = el("pr" + ei);
+            const hadPr = prBadge && !prBadge.hidden;
+            if (prBadge) prBadge.hidden = !isPr;
+            strip.classList.toggle("is-pr", isPr);
+
+            /* Fire each celebration exactly once, on the transition into it. */
+            if (!wasCleared && ev.status === "CLEARED") {
+              strip.classList.remove("just-cleared");
+              void strip.offsetWidth; /* restart the animation */
+              strip.classList.add("just-cleared");
+              setTimeout(() => strip.classList.remove("just-cleared"), 800);
+              if (isPr && !hadPr) Feedback.levelUp();
+              else Feedback.cleared();
+            } else if (isPr && !hadPr) {
+              Feedback.cleared();
+            }
           },
 
           templates() {
@@ -6360,6 +7051,14 @@
               const d = dateOf(w);
               return d && d.getTime() >= Date.now() - 30 * 86400000;
             });
+            const perf = this.targetPerformance(30);
+
+            /* Strength gain for the charted movement over the last 30 days — the
+               headline answer to "am I actually getting stronger?". */
+            const monthPoints = series.filter((pt) => pt.date && pt.date.getTime() >= Date.now() - 30 * 86400000);
+            const monthGain = monthPoints.length > 1
+              ? monthPoints[monthPoints.length - 1].e1rm - monthPoints[0].e1rm
+              : 0;
             const totalVolume = hs.reduce((a, w) => a + (Number(w.totalVolume) || 0), 0);
             const milestones = milestoneData();
             const unlocked = milestones.filter((m) => m.on).length;
@@ -6405,6 +7104,12 @@
                      <div class="s">${current ? `from ${Calc.fmt(current.weight)} ${UNIT} × ${current.reps} on ${esc(current.label)}` : "no completed sets"}</div>
                    </div>
                  </div>
+                 ${monthPoints.length > 1
+                   ? `<div class="onerm-trend">
+                        <span class="onerm-seq">${monthPoints.slice(-5).map((pt) => num(pt.e1rm)).join(" → ")}</span>
+                        <span class="onerm-gain ${monthGain > 0 ? "up" : monthGain < 0 ? "down" : ""}">${monthGain > 0 ? "+" : ""}${Calc.fmt(monthGain)} ${UNIT} over 30 days</span>
+                      </div>`
+                   : ""}
                  <div class="onerm-grid">
                    <div><span>ALL-TIME BEST</span><b>${num(bestE1rm)} ${UNIT}</b></div>
                    <div><span>HEAVIEST SET</span><b>${pr ? `${Calc.fmt(pr.weight)} × ${pr.reps}` : "—"}</b></div>
@@ -6413,9 +7118,21 @@
                  <div class="tiny" style="margin-top:11px">Estimates are most reliable from sets of 1–8 reps. IronTrack averages two formulas and caps the rep count at 12 so a high-rep set cannot inflate the number.</div>
                </div>
 
+               <!-- ---- how the targets themselves are going ---- -->
+               <div class="sectionHead"><h2>Target performance</h2><span class="tiny">LAST 30 DAYS</span></div>
+               <div class="card">
+                 <div class="tp-grid">
+                   <div class="tp good"><b>${perf.cleared}</b><span>CLEARED</span></div>
+                   <div class="tp gold"><b>${perf.close}</b><span>CLOSE</span></div>
+                   <div class="tp warn"><b>${perf.stalled.length}</b><span>STALLED</span></div>
+                 </div>
+                 ${perf.stalled.length
+                   ? `<div class="tp-note"><i>≈</i><span>${esc(perf.stalled.slice(0, 3).join(", "))}${perf.stalled.length > 3 ? ` +${perf.stalled.length - 3} more` : ""} ${perf.stalled.length === 1 ? "is" : "are"} not moving. Open the exercise on your next session to see the plan.</span></div>`
+                   : `<div class="tp-note"><i>✓</i><span>Nothing is stalling right now — every movement still has a live progression.</span></div>`}
+               </div>
+
                <div class="sectionHead"><h2>This month</h2></div>
                <div class="card">
-                 <div class="statLine"><div><div class="l">Targets cleared</div><div class="s">Progression goals you beat</div></div><div class="v" style="color:var(--good)">${clearedIn(month)}</div></div>
                  <div class="statLine"><div><div class="l">Training rhythm</div><div class="s">Weeks hitting ${weeklyTarget()} sessions</div></div><div class="v">${rhythmRun()}</div></div>
                  <div class="statLine"><div><div class="l">Sessions</div><div class="s">Last 30 days · ${weekSessions(0).length} this week</div></div><div class="v">${month.length}</div></div>
                  <div class="statLine"><div><div class="l">Recent PR</div><div class="s">${prs[0] ? esc(prs[0][0]) : "Not yet"}</div></div><div class="v" style="color:var(--gold)">${prs[0] ? Calc.fmt(prs[0][1].weight) + " " + UNIT : "—"}</div></div>
@@ -6444,6 +7161,34 @@
                }</div>`;
 
             this.animateRing(p);
+          },
+
+          /* How the targets themselves have gone lately — the one scoreboard that is
+             actually about IronTrack's job rather than about lifting in general.
+             Older seeded sessions predate per-target grading, so they contribute
+             their stored cleared count instead. */
+          targetPerformance(days = 30) {
+            const since = Date.now() - days * 86400000;
+            const recent = Store.history.filter((w) => {
+              const d = dateOf(w);
+              return d && d.getTime() >= since;
+            });
+            let cleared = 0, close = 0, missed = 0;
+            recent.forEach((w) => {
+              const graded = w.targetResults || [];
+              if (!graded.length) { cleared += Number(w.targetsCleared) || 0; return; }
+              graded.forEach((r) => {
+                if (r.status === "CLEARED") cleared++;
+                else if (r.status === "CLOSE") close++;
+                else if (r.status === "PENDING") missed++;
+              });
+            });
+            const names = [...new Set(Store.history.flatMap((w) => (w.exercises || []).map((e) => e.name)))];
+            const stalled = names.filter((n) => {
+              const st = Engine.target(n).state;
+              return st === "STALLING" || st === "DELOAD";
+            });
+            return { cleared, close, missed, stalled, sessions: recent.length };
           },
 
           /* Bars are scaled between the low and high point of the series rather
@@ -6738,13 +7483,19 @@
               row.style.opacity = "0";
               const detail =
                 r.status === "CLEARED"
-                  ? (r.viaStrength ? `New best estimated 1RM — ${num(r.e1rm)} ${UNIT}` : r.gain > 0 ? `+${plural(r.gain, "rep")} vs last session` : "Target met")
-                  : r.status === "CLOSE" ? `Missed by ${plural(r.short, "rep")}`
+                  ? (r.viaStrength ? `New best estimated 1RM — ${num(r.e1rm)} ${UNIT}` : r.gain > 0 ? `+${plural(r.gain, "rep")} vs last time` : "Target met")
+                  : r.status === "CLOSE" ? `${plural(r.short, "rep")} short`
                   : r.status === "BASELINE" ? "Baseline saved — target ready next time"
                   : "Target waiting for you next session";
-              row.innerHTML = `<div class="n">${esc(r.name)}<div class="d">${esc(detail)}</div></div>` +
-                (newPrs.includes(r.name) ? `<span class="state-chip st-pr">PR</span>` : "") +
-                `<span class="state-chip ${stateClass(r.status === "PENDING" ? "MISSED" : r.status)}">${r.status === "PENDING" ? "MISSED" : r.status}</span>`;
+              const status = r.status === "PENDING" ? "MISSED" : r.status;
+              row.innerHTML =
+                `<div class="n">${esc(r.name)}` +
+                (r.best ? `<div class="cc-set">${esc(r.best)}</div>` : "") +
+                `<div class="d">${esc(detail)}</div></div>` +
+                `<div class="cc-marks">` +
+                (newPrs.includes(r.name) ? chipHtml("PR") : "") +
+                chipHtml(status) +
+                `</div>`;
               rows.appendChild(row);
               setTimeout(() => {
                 row.style.transition = "opacity .35s ease, transform .35s ease";
@@ -6798,6 +7549,7 @@
           /* Transient view state. Deliberately NOT persisted: which accordion is
              open is not something anyone wants restored three days later. */
           openWhy: {},
+          openNote: {},
           chartExercise: null,
           chartMetric: "e1rm",
           historyOpen: null,
@@ -6842,7 +7594,7 @@
                 Store.commit((s) => {
                   s.session.name = plan.name;
                   s.session.startedAt = new Date().toISOString();
-                  s.session.exercises = plan.names.map((n) => ({ name: n, notes: "", sets: [this.blankSet()] }));
+                  s.session.exercises = plan.names.map((n) => ({ name: n, notes: "", sets: this.blankSetsFor(n) }));
                 });
               }
             }
@@ -6853,6 +7605,17 @@
             const s = ["", "", 0, null, null];
             s[S_WEIGHT] = weight;
             return s;
+          },
+
+          /* A card should arrive already shaped like its target. If the engine is
+             asking for three sets, three empty rows are waiting — nobody should
+             have to tap "Add set" twice before they can start the work they were
+             just told to do. Capped at five so a high-volume prescription cannot
+             bury the card. */
+          blankSetsFor(name) {
+            const t = Engine.target(name);
+            const count = Calc.clamp((t.sets && t.sets.length) || 1, 1, 5);
+            return Array.from({ length: count }, () => this.blankSet());
           },
 
           /* =====================================================================
@@ -6895,6 +7658,9 @@
                 const logged = (valid.find((v) => v.name === name) || {}).sets;
                 if (!logged) return null;
                 const ev = Engine.evaluate(target, logged);
+                /* The heaviest effective set is what the summary quotes back — it is
+                   the number the user will remember having hit. */
+                const best = Calc.bestE1rm(logged).set;
                 return {
                   name,
                   status: target.weight == null ? "BASELINE" : ev.status,
@@ -6902,6 +7668,7 @@
                   short: ev.short || 0,
                   viaStrength: !!ev.viaStrength,
                   e1rm: ev.e1rm || 0,
+                  best: best ? `${Calc.fmt(Calc.w(best))} ${UNIT} × ${Calc.r(best)}` : "",
                 };
               })
               .filter(Boolean);
@@ -7016,7 +7783,7 @@
             const s = Store.state;
             const report = [
               "IronTrack beta report",
-              `Build: 0.24.0-beta.24`,
+              `Build: 0.25.0-beta.25`,
               `Sessions logged: ${s.history.length}`,
               `Routines: ${s.templates.length}`,
               `Movements tracked: ${Object.keys(s.memory).length}`,
@@ -7150,6 +7917,20 @@
             View.workout();
           },
 
+          /* Notes stay out of the logging path until asked for. */
+          toggleNote(d) {
+            const ex = Store.session.exercises.find((x) => x.name === d.name);
+            const showing = App.openNote[d.name] === undefined ? !!(ex && ex.notes) : App.openNote[d.name];
+            App.openNote[d.name] = !showing;
+            View.workout();
+            if (!showing) {
+              const field = document.querySelector(`.note[data-in="note"]`);
+              const all = [...document.querySelectorAll('.note[data-in="note"]')];
+              const target = all.find((n) => Store.session.exercises[+n.dataset.i]?.name === d.name) || field;
+              if (target) target.focus();
+            }
+          },
+
           /* Per-movement progression settings. Each one re-runs the engine. */
           tune(d) {
             const name = d.name, dir = Number(d.dir);
@@ -7200,9 +7981,9 @@
             const swapAt = App.swapIndex;
             Store.commit((s) => {
               if (swapAt != null && s.session.exercises[swapAt]) {
-                s.session.exercises[swapAt] = { name, notes: s.session.exercises[swapAt].notes || "", sets: [App.blankSet()] };
+                s.session.exercises[swapAt] = { name, notes: s.session.exercises[swapAt].notes || "", sets: App.blankSetsFor(name) };
               } else {
-                s.session.exercises.push({ name, notes: "", sets: [App.blankSet()] });
+                s.session.exercises.push({ name, notes: "", sets: App.blankSetsFor(name) });
               }
             }, "Workout");
             View.toast(swapAt != null ? `${name} swapped in` : `${name} added`);
@@ -7212,7 +7993,7 @@
 
           /* ---- library ---- */
           addFromLibrary(d) {
-            Store.commit((s) => s.session.exercises.push({ name: d.name, notes: "", sets: [App.blankSet()] }), "Workout");
+            Store.commit((s) => s.session.exercises.push({ name: d.name, notes: "", sets: App.blankSetsFor(d.name) }), "Workout");
             View.toast(`${d.name} added to your session`);
           },
           createExercise(d) {
@@ -7360,6 +8141,23 @@
           else node.blur();
         });
 
+        /* On a phone the on-screen keyboard covers the bottom third of the screen,
+           which is exactly where the set you are typing into tends to sit. Nudge the
+           active row into the visible band so the DONE button never ends up behind
+           the keyboard or the tab bar. */
+        document.addEventListener("focusin", (event) => {
+          const node = event.target;
+          if (!node.dataset || !node.dataset.in) return;
+          const row = node.closest(".setrow") || node;
+          setTimeout(() => {
+            const box = row.getBoundingClientRect();
+            const safeBottom = window.innerHeight - 150;
+            if (box.bottom > safeBottom || box.top < 70) {
+              row.scrollIntoView({ block: "center", behavior: "smooth" });
+            }
+          }, 120);
+        });
+
         /* A backgrounded tab stops firing intervals; repaint the true remaining
            time the moment it comes back. */
         document.addEventListener("visibilitychange", () => {
@@ -7377,7 +8175,7 @@
             Store.commit((s) => {
               s.session.name = t.name;
               s.session.startedAt = new Date().toISOString();
-              s.session.exercises = (t.exercises || []).map((name) => ({ name, notes: "", sets: [this.blankSet()] }));
+              s.session.exercises = (t.exercises || []).map((name) => ({ name, notes: "", sets: this.blankSetsFor(name) }));
             }, "Workout");
             this.openWhy = {};
             RestClock.clear();
